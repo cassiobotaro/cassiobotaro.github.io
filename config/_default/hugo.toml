@@ -67,6 +67,11 @@ name = "Palestras"
 weight = 4
 url = "palestras/"
 
+[[languages.pt-br.menu.main]]
+name = "Livros"
+weight = 5
+url = "livros/"
+
 [languages.en]
 label = "English"
 weight = 2
