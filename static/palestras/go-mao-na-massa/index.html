@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introdução ao Go - Mão na massa</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body>
+  <main class="palco">
+    <section class="slide secao capa">
+      <h1>Introdução ao Go</h1>
+      <h2>Mão na massa</h2>
+      <p>Cássio Botaro<br>Software Engineer, Luizalabs<br><a href="https://cassiobotaro.dev">https://cassiobotaro.dev</a><br><a href="https://twitter.com/cassiobotaro">@cassiobotaro</a></p>
+    </section>
+    <section class="slide">
+      <h2>Slides</h2>
+      <p>Estes slides já estão disponíveis em <a href="https://bit.ly/go-mao-na-massa">https://bit.ly/go-mao-na-massa</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Sobre</h2>
+      <div class="imagem"><img src="../imagens/meetup-2.webp" alt="meetup" loading="lazy" width="1000" height="563" style="max-width:1000px"></div>
+      <p class="legenda"><i>Membro ativo da</i> <a href="https://t.me/pythonmg">Python MG</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Sobre</h2>
+      <div class="imagem"><img src="../imagens/meetup-go-bh.webp" alt="meetup go bh" loading="lazy" width="1000" height="563" style="max-width:1000px"></div>
+      <p class="legenda"><i>Membro ativo da</i> <a href="https://t.me/go_bh">Go BH</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Sobre</h2>
+      <div class="imagem"><img src="../imagens/botaro-cassio-no-youtube.webp" alt="botaro cassio no youtube" loading="lazy" width="1000" height="563" style="max-width:1000px"></div>
+      <p class="legenda"><i>Compartilho conhecimento no</i> <a href="https://youtube.com/cassiobotaro">Youtube</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Vamos falar de Go</h2>
+      <div class="imagem"><img src="../imagens/pokemon-go.webp" alt="pokemon go" loading="lazy" width="565" height="450"></div>
+    </section>
+    <section class="slide figura">
+      <h2>Por que Go?</h2>
+      <div class="imagem"><img src="../imagens/gopher-question-mark.webp" alt="gopher question mark" loading="lazy" width="723" height="723"></div>
+    </section>
+    <section class="slide secao">
+      <h2>Motivos para escolher Go</h2>
+    </section>
+    <section class="slide figura">
+      <h2>Várias empresas utilizando</h2>
+      <div class="imagem"><img src="../imagens/empresas-3.webp" alt="empresas" loading="lazy" width="813" height="491"></div>
+      <p class="legenda"><a href="https://github.com/golang/go/wiki/GoUsers">Empresas</a> <i>que utilizam Go.</i></p>
+    </section>
+    <section class="slide figura">
+      <h2>Deploy facilitado através de binário</h2>
+      <div class="imagem"><img src="../imagens/gopher-cloud.webp" alt="gopher cloud" loading="lazy" width="420" height="272"></div>
+    </section>
+    <section class="slide">
+      <h2>Performance</h2>
+      <pre>app = Application()
+
+
+@app.route(<span class="s">"</span><span class="s">/</span><span class="s">"</span>)
+<span class="k">async</span> <span class="k">def</span> home(request):
+    <span class="k">return</span> json({<span class="s">"</span><span class="s">apple</span><span class="s">"</span>: <span class="n">5</span>, <span class="s">"</span><span class="s">lettuce</span><span class="s">"</span>: <span class="n">7</span>})
+
+
+<span class="k">if</span> __name__ == <span class="s">"</span><span class="s">__main__</span><span class="s">"</span>:
+    uvicorn.run(
+        <span class="s">"</span><span class="s">codes.go_mao_na_massa.echo:app</span><span class="s">"</span>,
+        host=<span class="s">"</span><span class="s">127.0.0.1</span><span class="s">"</span>,
+        port=<span class="n">5000</span>,
+        log_level=<span class="s">"</span><span class="s">info</span><span class="s">"</span>,
+        workers=<span class="n">4</span>,
+    )</pre>
+      <p class="legenda">python -m codes.mao_na_massa.echo</p>
+    </section>
+    <section class="slide">
+      <h2>Performance</h2>
+      <pre><span class="k">func</span> jsonHandler(w http.ResponseWriter, r *http.Request) {
+    w.Header().Set(<span class="s">"Content-Type"</span>, <span class="s">"application/json"</span>)
+    d := <span class="k">map</span>[<span class="k">string</span>]<span class="k">int</span>{<span class="s">"apple"</span>: <span class="n">5</span>, <span class="s">"lettuce"</span>: <span class="n">7</span>}
+    json.NewEncoder(w).Encode(d)
+}
+
+<span class="k">func</span> main() {
+    http.HandleFunc(<span class="s">"/"</span>, handler)
+    http.HandleFunc(<span class="s">"/api/"</span>, jsonHandler)
+    fmt.Println(<span class="s">"Servindo em http://127.0.0.1:8080"</span>)
+    http.ListenAndServe(<span class="s">":8080"</span>, <span class="k">nil</span>)
+}</pre>
+      <p class="legenda">go run codes/go_mao-na_massa/echo.go</p>
+    </section>
+    <section class="slide secao">
+      <h2>Vamos ao tutorial</h2>
+    </section>
+    <section class="slide">
+      <h2>Resumo</h2>
+      <ul>
+        <li>Instalação</li>
+        <li>Configuração</li>
+        <li>Olá Mundo</li>
+        <li>Básico(variáveis, condicionais, repetição)</li>
+        <li>Funções</li>
+        <li>Tratamento de erros</li>
+        <li>Estruturas</li>
+        <li>Manipulação de arquivos</li>
+        <li>Assíncrono (demo)</li>
+      </ul>
+    </section>
+    <section class="slide">
+      <h2>Instalação</h2>
+      <p><a href="https://golang.org/dl/">golang.org/dl/</a></p>
+      <ul>
+        <li>Windows</li>
+      </ul>
+      <p>Faça o download do instalador e pronto.<br>Estará instalado em <code>C:\Go</code>.</p>
+      <ul>
+        <li>Mac</li>
+      </ul>
+      <p>Faça o download do instalador(.pkg) e pronto.<br>Estará instalado em <code>/usr/local/go</code></p>
+      <p>ou</p>
+      <pre class="quebra">brew update &amp;&amp; brew install go</pre>
+    </section>
+    <section class="slide figura">
+      <h2>Instalação</h2>
+      <ul>
+        <li>Linux</li>
+      </ul>
+      <p>Baixe o arquivo compactado(.tar.gz)  extraia seu conteudo em <code>/usr/local/go</code>.</p>
+      <div class="imagem"><img src="../imagens/gojobs.webp" alt="gojobs" loading="lazy" width="240" height="240"></div>
+      <p><b>Dica</b>: <b>Go</b> <b>utiliza</b> <b>muito</b> <b>o</b> <b>git</b>, <b>logo</b> <b>é</b> <b>recomendo</b> <b>sua</b> <b>instalção</b></p>
+    </section>
+    <section class="slide">
+      <h2>Configuração</h2>
+      <p>Para que o ambiente de desenvolvimento funcione corretamente pode ser necessário configurar algumas variáveis de ambiente.</p>
+      <p><b>GOROOT</b> - Deve apontar para o diretório de instalação do Go, você só precisa se preocupar com essa variável se você preferiu instalar a linguagem em outro diretório, o padrão é /usr/local/go/bin ou C:\Go no caso do Windows.</p>
+      <p><b>PATH</b> - Deve ter acrescido ao seu valor o diretório onde os binários foram instalados, normalmente /usr/local/go/bin ou C:\Go\bin.</p>
+      <p><b>GOPATH</b> - Deve apontar para seu diretório de trabalho, frequentemente será $HOME/go.</p>
+    </section>
+    <section class="slide menor">
+      <h2>Configuração</h2>
+      <ul>
+        <li>Windows</li>
+      </ul>
+      <p>Instalando pelo MSI o sistema já deve fazer o ajuste no PATH, mas caso seja necessário alguma alteração basta ir no &#34;Painel de Controle&#34; -&gt; &#34;Sistema&#34; -&gt; &#34;Avançado&#34; -&gt; Variáveis de ambiente.<br>Em algumas versões do Windows você deve ir em &#34;Configurações avançadas do sistema&#34; -&gt;  &#34;Variáveis de ambiente&#34;.</p>
+      <ul>
+        <li>Mac OS X e Linux</li>
+      </ul>
+      <p>No Mac, Linux e BSD você deve adicionar essas variáveis no arquivo de configuração do shell que você estiver usando como .profile no caso do bash ou .zshrc no caso do zsh.</p>
+      <p>Exemplo:</p>
+      <pre class="quebra" style="font-size:18px">export GOPATH=~/projeto <span class="c"># não é mais necessária em versões atuais do go
+</span>export GOROOT=/usr/local/go
+export PATH=$PATH:$GOROOT/bin</pre>
+    </section>
+    <section class="slide">
+      <h2>Olá mundo</h2>
+      <pre style="font-size:17px"><span class="k">package</span> main
+
+<span class="k">import</span> <span class="s">"fmt"</span>
+
+<span class="k">func</span> main() {
+    fmt.Println(<span class="s">"Olá Mundo 🌐"</span>)
+}</pre>
+      <p><a href="https://play.golang.org/p/aDO4LFxeGC">play.golang.org/p/aDO4LFxeGC</a></p>
+      <p>Para compilar utilize o seguinte comando:</p>
+      <pre class="quebra" style="font-size:17px">go build alo_mundo.go</pre>
+      <p>ou para compilar(pasta temporária) e rodar:</p>
+      <pre class="quebra" style="font-size:17px">go run alo_mundo.go</pre>
+    </section>
+    <section class="slide">
+      <h2>Variáveis</h2>
+      <p>Go é fortemente tipada, isso significa que os tipos das variáveis<br>são bem definidos e não podem mudar durante o programa.</p>
+      <p>Tipos de variáveis em Go:</p>
+      <p><b>bool</b></p>
+      <p><b>string</b></p>
+      <p><b>int</b> <b>int8</b> <b>int16</b> <b>int32</b> <b>int64</b> <b>uint</b> <b>uint8</b> <b>uint16</b> <b>uint32</b> <b>uint64</b> <b>uintptr</b></p>
+      <p><b>byte</b> na verdade é um alias para uint8</p>
+      <p><b>rune</b> é um alias int32 e é usada para armazenar Unicode</p>
+      <p><b>float32</b> <b>float64</b></p>
+      <p><b>complex64</b> <b>complex128</b></p>
+    </section>
+    <section class="slide">
+      <h2>Variáveis</h2>
+      <pre><span class="k">var</span> (
+    nome  = <span class="s">"Cássio"</span>
+    idade = <span class="n">19</span>
+)
+
+<span class="k">const</span> Pi = <span class="n">3.14</span>
+
+<span class="k">func</span> main() {
+    fmt.Println(<span class="s">"Antes da mudança: "</span>, nome)
+    nome = <span class="s">"Cássio Botaro"</span>
+    fmt.Println(<span class="s">"Depois da mudança: "</span>, nome)
+    <span class="c">//Pi = 3.1</span>
+
+    <span class="c">// ...</span></pre>
+    </section>
+    <section class="slide">
+      <h2>Variáveis</h2>
+      <pre><span class="c">// ...</span>
+<span class="k">var</span> variavel <span class="k">string</span>
+variavel = <span class="s">"https://httpbin.org"</span>
+
+inferenciaTipo := <span class="n">3</span> + <span class="n">4i</span>
+
+funçãoOlá := <span class="k">func</span>() {
+    fmt.Printf(<span class="s">"Olá da função anônima!\r\n"</span>)
+}
+
+fmt.Printf(<span class="s">"%v tipo %T\n"</span>, variavel, variavel)
+fmt.Printf(<span class="s">"%v tipo %T\n"</span>, inferenciaTipo, inferenciaTipo)
+fmt.Printf(<span class="s">"%T\n"</span>, funçãoOlá)
+funçãoOlá()</pre>
+      <p><a href="https://play.golang.org/p/Vo0k5M_p0s">play.golang.org/p/Vo0k5M_p0s</a></p>
+    </section>
+    <section class="slide">
+      <h2>Condicionais</h2>
+      <pre><span class="c">// condicional simples</span>
+<span class="k">if</span> i := <span class="n">42</span>; i == <span class="n">42</span> {
+    fmt.Println(<span class="s">"Ni!"</span>)
+} <span class="k">else</span> <span class="k">if</span> i == <span class="n">2</span> {
+    fmt.Println(<span class="s">"Dois!"</span>)
+} <span class="k">else</span> {
+    fmt.Println(<span class="s">"Else!"</span>)
+}
+<span class="c">// o i não existe fora do if</span></pre>
+    </section>
+    <section class="slide">
+      <h2>Condicionais</h2>
+      <pre><span class="c">// condição para mútiplas condicionais</span>
+condicao := <span class="n">3</span>
+<span class="k">switch</span> condicao {
+<span class="k">case</span> <span class="n">1</span>:
+    fmt.Println(<span class="s">"Primeiro caso"</span>)
+<span class="k">case</span> <span class="n">2</span>:
+    fmt.Println(<span class="s">"Segundo caso"</span>)
+    <span class="k">fallthrough</span>
+<span class="k">case</span> <span class="n">3</span>, <span class="n">4</span>:
+    fmt.Println(<span class="s">"Terceiro caso"</span>)
+<span class="k">default</span>:
+    fmt.Println(<span class="s">"caso inexistente."</span>)
+}
+<span class="c">// fim da condicional múltipla</span></pre>
+      <p><a href="https://play.golang.org/p/l6a7gGS203">play.golang.org/p/l6a7gGS203</a></p>
+    </section>
+    <section class="slide">
+      <h2>Repetição</h2>
+      <pre style="font-size:15px">valor := <span class="n">0</span>
+
+<span class="c">// repetição C-like</span>
+<span class="k">for</span> i := <span class="n">0</span>; i &lt; <span class="n">10</span>; i++ {
+    valor++
+    fmt.Printf(<span class="s">"valor +1 = %v\r\n"</span>, valor)
+}
+<span class="c">// Parando iteração utilizando break</span>
+<span class="k">for</span> {
+    valor--
+    fmt.Printf(<span class="s">"valor -1 = %v\r\n"</span>, valor)
+
+    <span class="k">if</span> valor == <span class="n">0</span> {
+        <span class="k">break</span>
+    }
+}
+
+potato := <span class="s">"Batata"</span>
+<span class="k">for</span> indice, letra := <span class="k">range</span> potato {
+    fmt.Printf(<span class="s">"potato[%v] = %q\r\n"</span>, indice, letra)
+} <span class="c">// range</span></pre>
+      <p><a href="https://play.golang.org/p/zMkjwv1Fva">play.golang.org/p/zMkjwv1Fva</a></p>
+    </section>
+    <section class="slide">
+      <h2>Funções</h2>
+      <pre><span class="c">// Retorno simples</span>
+<span class="k">func</span> soma(x <span class="k">int</span>, y <span class="k">int</span>) <span class="k">int</span> {
+    <span class="k">return</span> x + y
+}
+
+<span class="c">// Retorno duplo</span>
+<span class="k">func</span> troca(x <span class="k">string</span>, y <span class="k">string</span>) (<span class="k">string</span>, <span class="k">string</span>) {
+    <span class="k">return</span> y, x
+}
+
+<span class="c">// ...</span></pre>
+      <p><a href="https://play.golang.org/p/ENa2YX60_z">play.golang.org/p/ENa2YX60_z</a></p>
+    </section>
+    <section class="slide">
+      <h2>Funções</h2>
+      <pre style="font-size:16px"><span class="c">// ...</span>
+<span class="c">//Retorno assinado</span>
+<span class="k">func</span> divide(x, y <span class="k">int</span>) (resultado, resto <span class="k">int</span>) { <span class="c">// os dois retornos são inteiros nesse exemplo</span>
+    resto = x % y
+    resultado = x / y
+    <span class="k">return</span>
+}
+
+<span class="c">// função que recebe uma função como parâmetro</span>
+<span class="k">func</span> executaFuncao(f <span class="k">func</span>(<span class="k">string</span>) <span class="k">string</span>, valor <span class="k">string</span>) {
+    aux := f(valor)
+    fmt.Printf(aux)
+}
+
+<span class="k">func</span> ValorPorReferencia(valor *<span class="k">int</span>) {
+    *valor++
+}
+
+<span class="c">// ...</span></pre>
+    </section>
+    <section class="slide">
+      <h2>Funções</h2>
+      <pre style="font-size:13px"><span class="k">func</span> main() {
+    fmt.Printf(<span class="s">"Funções!\n"</span>)
+
+    fmt.Printf(<span class="s">"Soma 1+1 = %v\n"</span>, soma(<span class="n">1</span>, <span class="n">1</span>))
+
+    b, a := troca(<span class="s">"A"</span>, <span class="s">"B"</span>)
+    fmt.Printf(<span class="s">"troca A, B = %v, %v\n"</span>, b, a)
+
+    resu, rest := divide(<span class="n">5</span>, <span class="n">2</span>)
+    fmt.Printf(<span class="s">"A divisão de 5 por 2 é = %v\n"</span>, resu)
+    fmt.Printf(<span class="s">"O resto da divisão de 5 por 2 é = %v\n"</span>, rest)
+
+    <span class="c">// função anonima que vamos passar para printFunc</span>
+    ola := <span class="k">func</span>(v <span class="k">string</span>) <span class="k">string</span> {
+        <span class="k">return</span> <span class="s">"Olá "</span> + v + <span class="s">"!\n"</span>
+    }
+
+    executaFuncao(ola, <span class="s">"Cássio"</span>)
+
+    valor := <span class="n">4</span>
+    ValorPorReferencia(&amp;valor)
+    fmt.Printf(<span class="s">"Esperado 5, e encontrado %d"</span>, valor)
+
+}</pre>
+      <p><a href="https://play.golang.org/p/ENa2YX60_z">play.golang.org/p/ENa2YX60_z</a></p>
+    </section>
+    <section class="slide">
+      <h2>Tratamento de exceções</h2>
+      <pre style="font-size:15px"><span class="k">package</span> main
+
+<span class="k">import</span> <span class="s">"fmt"</span>
+<span class="k">import</span> <span class="s">"log"</span>
+
+<span class="c">// Divisao divide o numero 1 pelo numero 2, caso 2 seja diferente de 0..</span>
+<span class="k">func</span> Divisao(number1, number2 <span class="k">int</span>) (<span class="k">int</span>, <span class="k">error</span>) {
+<mark>    <span class="k">if</span> number2 == <span class="n">0</span> {</mark>
+<mark>        <span class="k">return</span> <span class="n">0</span>, fmt.Errorf(<span class="s">"divisão de inteiro por 0"</span>)</mark>
+<mark>    }</mark>
+    <span class="k">return</span> number1 / number2, <span class="k">nil</span>
+}
+
+<span class="k">func</span> main() {
+    res, err := Divisao(<span class="n">3</span>, <span class="n">0</span>)
+    <span class="k">if</span> err != <span class="k">nil</span> {
+        log.Fatal(err)
+    }
+    fmt.Println(res)
+    fmt.Println(<span class="s">"Good bye!"</span>)
+}</pre>
+      <p><a href="https://play.golang.org/p/D1mX_8JW8n">play.golang.org/p/D1mX_8JW8n</a></p>
+    </section>
+    <section class="slide">
+      <h2>Estruturas</h2>
+      <pre style="font-size:16px"><span class="k">type</span> Identificador <span class="k">int</span>
+
+<span class="k">type</span> Aluno <span class="k">struct</span> {
+    nome  <span class="k">string</span>
+    idade <span class="k">int</span>
+    id    Identificador
+}
+
+<span class="k">func</span> newAluno(nome <span class="k">string</span>, idade <span class="k">int</span>) *Aluno {
+    <span class="k">return</span> &amp;Aluno{nome: nome, idade: idade, id: <span class="n">42</span>}
+}
+
+<span class="k">func</span> (aluno Aluno) VerificaAluno(id Identificador) <span class="k">bool</span> {
+    <span class="k">return</span> id == aluno.id
+}
+
+<span class="k">func</span> main() {
+    aluno := newAluno(<span class="s">"Cássio"</span>, <span class="n">23</span>)
+    fmt.Println(aluno.VerificaAluno(<span class="n">10</span>))
+}</pre>
+      <p><a href="https://play.golang.org/p/5LtiXHqjZ4">play.golang.org/p/5LtiXHqjZ4</a></p>
+    </section>
+    <section class="slide">
+      <h2>Manipulação de arquivos</h2>
+      <pre style="font-size:14px"><span class="k">package</span> main
+
+<span class="k">import</span> (
+    <span class="s">"fmt"</span>
+    <span class="s">"io/ioutil"</span>
+    <span class="s">"log"</span>
+)
+
+<span class="k">func</span> main() {
+    d1 := []<span class="k">byte</span>(<span class="s">"hello go\n"</span>)
+    err := ioutil.WriteFile(<span class="s">"/tmp/dat"</span>, d1, <span class="n">0644</span>)
+    <span class="k">if</span> err != <span class="k">nil</span> {
+        log.Fatal(err)
+    }
+
+    dat, err := ioutil.ReadFile(<span class="s">"/tmp/dat"</span>)
+    <span class="k">if</span> err != <span class="k">nil</span> {
+        log.Fatal(err)
+    }
+    fmt.Print(<span class="k">string</span>(dat))
+
+}</pre>
+      <p><a href="https://play.golang.org/p/IIVorSsQGW">play.golang.org/p/IIVorSsQGW</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Assíncrono (DEMO)</h2>
+      <div class="imagem"><img src="../imagens/pokemon-go.webp" alt="pokemon go" loading="lazy" width="565" height="450"></div>
+      <p class="legenda">https://github.com/talks_and_articles/codes/go_mao_na_massa/pokemon</p>
+    </section>
+    <section class="slide">
+      <h2>Referências</h2>
+      <p><a href="https://larien.gitbook.io/aprenda-go-com-testes/">larien.gitbook.io/aprenda-go-com-testes/</a></p>
+      <p><a href="https://github.com/crgimenes/Go-Hands-On">github.com/crgimenes/Go-Hands-On</a></p>
+      <p><a href="https://github.com/cassiobotaro/heyholetsgo">github.com/cassiobotaro/heyholetsgo</a></p>
+      <p><a href="https://github.com/cassiobotaro/60-days-of-go">github.com/cassiobotaro/60-days-of-go</a></p>
+      <p><a href="https://gobyexample.com/">gobyexample.com/</a></p>
+      <p><a href="https://tour.golang.org">tour.golang.org</a></p>
+      <p><a href="https://golang.org/doc/">golang.org/doc/</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Dúvidas?</h2>
+      <div class="imagem"><img src="../imagens/gopher-question-mark.webp" alt="gopher question mark" loading="lazy" width="723" height="723"></div>
+    </section>
+  </main>
+  <nav lang="pt-br" aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>

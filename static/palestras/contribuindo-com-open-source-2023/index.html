@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🧑‍💻 Como contribuir com projetos Open Source - Um guia prático</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body>
+  <main class="palco">
+    <section class="slide secao capa">
+      <h1>🧑‍💻 Como contribuir com projetos Open Source</h1>
+      <h2>Um guia prático</h2>
+      <p>Cássio Botaro<br>Engenheiro de Software Especialista, PicPay<br><a href="https://cassiobotaro.dev/">https://cassiobotaro.dev/</a><br><a href="https://twitter.com/cassiobotaro">@cassiobotaro</a></p>
+      <p></p>
+    </section>
+    <section class="slide figura">
+      <h2>Slides</h2>
+      <p>Estes slides já estão disponíveis em <a href="http://bit.ly/contribuindo-oss-picpay">http://bit.ly/contribuindo-oss-picpay</a></p>
+      <div class="imagem"><img src="../imagens/opensource-svg.webp" alt="opensource.svg" loading="lazy" width="362" height="512"></div>
+    </section>
+    <section class="slide">
+      <h2>Agenda</h2>
+      <ul>
+        <li>Passo a passo da pessoa contribuidora;</li>
+        <li>Passo a Passo da pessoa mantendora;</li>
+        <li>Dicas.</li>
+      </ul>
+    </section>
+    <section class="slide secao">
+      <h2>Passo a passo da pessoa contribuidora</h2>
+    </section>
+    <section class="slide figura">
+      <h2>Entendendo o projeto</h2>
+      <div class="imagem"><img src="../imagens/vim-bootstrap-com.webp" alt="vim bootstrap.com" loading="lazy" width="600" height="513"></div>
+      <p class="legenda"><a href="http://vim-bootstrap.com/">Vim Bootstrap</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Como contribuir</h2>
+      <div class="imagem"><img src="../imagens/repo.webp" alt="repo" loading="lazy" width="900" height="464"></div>
+      <p class="legenda"><a href="https://github.com/editor-bootstrap/vim-bootstrap">Repositório</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Fork</h2>
+      <p>Uma bifurcação (<i>fork</i>) é uma cópia de um repositório. Bifurcar um repositório permite que você faça experiências à vontade sem comprometer o projeto original.</p>
+      <div class="imagem"><img src="../imagens/fork.webp" alt="fork" loading="lazy" width="738" height="148"></div>
+      <pre class="quebra">$ gh repo fork editor-bootstrap/vim-bootstrap</pre>
+    </section>
+    <section class="slide figura">
+      <h2>Clone</h2>
+      <p>Comando utilizado para replicar um repositório junto a seus arquivos e histórico de versões.</p>
+      <div class="imagem"><img src="../imagens/clone.webp" alt="clone" loading="lazy" width="500" height="388"></div>
+      <pre class="quebra">$ gh repo clone vim-bootstrap</pre>
+    </section>
+    <section class="slide figura">
+      <h2>Issues</h2>
+      <p>São ideias, melhorias, tarefas ou bugs para se trabalhar no Github.</p>
+      <div class="imagem"><img src="../imagens/issues.webp" alt="issues" loading="lazy" width="800" height="402"></div>
+      <pre class="quebra">$ gh issue create --title=<span class="s">"Theme &lt;name here&gt; not found"</span><span class="s">\
+</span>--body=<span class="s">"We should be able to choose the &lt;name here&gt; theme."</span></pre>
+    </section>
+    <section class="slide figura">
+      <h2>Code</h2>
+      <p>Falar é fácil, mostre-me o código</p>
+      <div class="imagem"><img src="../imagens/code.webp" alt="code" loading="lazy" width="800" height="428"></div>
+    </section>
+    <section class="slide figura">
+      <h2>Push</h2>
+      <p>Envia as modificações de uma ramificação para o servidor remoto.</p>
+      <div class="imagem"><img src="../imagens/push.webp" alt="push" loading="lazy" width="400" height="400"></div>
+      <pre class="quebra">$ git push -o origin &lt;nome-da-branch&gt;</pre>
+    </section>
+    <section class="slide figura">
+      <h2>Pull Request</h2>
+      <p>Também conhecido como &#34;merge request&#34;, é quando você faz uma mudança em um código e pede a autorização dos responsáveis pelo projeto para fazer a junção da sua mudança com a versão atual do mesmo.</p>
+      <div class="imagem"><img src="../imagens/pull-request.webp" alt="pull request" loading="lazy" width="1000" height="236"></div>
+      <pre class="quebra">$ gh pr create -R editor-bootstrap/vim-bootstrap -t <span class="s">"Add theme &lt;aqui o nome do tema&gt;"</span></pre>
+    </section>
+    <section class="slide secao">
+      <h2>Passo a passo da pessoa mantenedora</h2>
+    </section>
+    <section class="slide figura">
+      <h2>Verificando Pull Request</h2>
+      <p>Baixe uma cópia da ramificação localmente para testar.</p>
+      <div class="imagem"><img src="../imagens/verificando.webp" alt="verificando" loading="lazy" width="800" height="384"></div>
+      <pre class="quebra">$ gh pr checkout &lt;numero-pr&gt;</pre>
+    </section>
+    <section class="slide figura">
+      <h2>Code Review</h2>
+      <p>Code Review é um processo de qualidade dentro do desenvolvimento de software que consiste na disponibilização do código para revisão de terceiros.</p>
+      <div class="imagem"><img src="../imagens/review.webp" alt="review" loading="lazy" width="700" height="412"></div>
+      <pre class="quebra">$ gh pr review &lt;numero-pr&gt; --approve -b <span class="s">"LGTM"</span></pre>
+    </section>
+    <section class="slide figura">
+      <h2>Merge</h2>
+      <p>É a mesclagem entre duas versões fazendo assim a junção entre trabalhos distintos.</p>
+      <div class="imagem"><img src="../imagens/merge.webp" alt="merge" loading="lazy" width="600" height="416"></div>
+      <pre class="quebra">$ gh pr merge &lt;numeo-pr&gt; -d</pre>
+    </section>
+    <section class="slide figura">
+      <h2>Dicas</h2>
+      <div class="imagem"><img src="../imagens/git.webp" alt="git" loading="lazy" width="900" height="376"></div>
+    </section>
+    <section class="slide figura">
+      <h2>Boas primeiras questões</h2>
+      <div class="imagem"><img src="../imagens/good-first-issue.webp" alt="good first issue" loading="lazy" width="1000" height="496"></div>
+      <p class="legenda"><a href="https://github.com/search?q=good-first-issue&amp;type=issues">Bons primeiros problemas</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Modelos de Issues</h2>
+      <div class="imagem"><img src="../imagens/form-issues.webp" alt="form issues" loading="lazy" width="1000" height="492"></div>
+      <p class="legenda"><a href="https://github.com/cassiobotaro/botaro-cassio-no-youtube/issues/new?assignees=cassiobotaro&amp;labels=sugestao-tema&amp;template=sugestao.yml&amp;title=%5BTema%5D%3A+">Formulário para contribuição</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Código de Conduta e Contributing</h2>
+      <div class="imagem"><img src="../imagens/coc-contributing.webp" alt="coc contributing" loading="lazy" width="1000" height="448"></div>
+      <p class="legenda"><a href="https://github.com/cassiobotaro/do_zero_a_implantacao/blob/main/CODE_OF_CONDUCT.md">Código de Conduta</a> e <a href="https://github.com/cassiobotaro/do_zero_a_implantacao/blob/main/CONTRIBUTING.md">CONTRIBUTING</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Dúvidas?</h2>
+      <div class="imagem"><img src="../imagens/duvidas.webp" alt="duvidas" loading="lazy" width="462" height="462"></div>
+    </section>
+  </main>
+  <nav lang="pt-br" aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>

@@ -45,6 +45,7 @@ pre {
   color: #333;
   font: 20px/1.4 ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
 }
+pre.quebra { white-space: pre-wrap; }
 pre .k { color: #06c; }
 pre .s { color: #087f4c; }
 pre .c { color: #666; font-style: italic; }
@@ -74,6 +75,10 @@ q + q { margin-top: 30px; }
 .figura > .imagem img { max-height: 100%; object-fit: contain; }
 .fonte { margin-top: 12px; font-size: 14px; color: #767676; }
 
+.legenda { font-size: 20px; color: #767676; text-align: center; }
+mark { background: #fff1b8; color: inherit; }
+code { font: .9em ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+
 /* Aberturas de seção */
 .secao { padding: 60px 120px; background: #515151; color: #e6e6e6; display: flex; flex-direction: column; justify-content: center; }
 .secao h2 { font-size: 60px; color: inherit; }
@@ -84,6 +89,7 @@ q + q { margin-top: 30px; }
 .capa { background: #fff; color: #666; }
 .capa h2 { font-size: 34px; margin-top: 16px; color: #767676; font-weight: 400; }
 .capa p { margin-top: 40px; }
+.capa a { color: #06c; }
 .fim { background: #2a6fd0; color: #fff; }
 .fim a { color: #fff; }
 .solo h1 { margin-top: 200px; }

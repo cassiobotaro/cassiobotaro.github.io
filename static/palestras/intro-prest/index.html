@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Postgres + REST = pREST ❤ - A pREST introduction</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body>
+  <main class="palco">
+    <section class="slide secao capa">
+      <h1>Postgres + REST = pREST ❤</h1>
+      <h2>A pREST introduction</h2>
+      <p>Cássio Botaro<br>Software Engineer, Nuveo<br><a href="https://cassiobotaro.github.io/">https://cassiobotaro.github.io/</a><br><a href="https://twitter.com/cassiobotaro">@cassiobotaro</a></p>
+      <p>Igor Leroy<br>Software Engineer, Nuveo<br><a href="http://lerrua.com">http://lerrua.com</a><br><a href="https://twitter.com/lerrua">@lerrua</a></p>
+      <p></p>
+    </section>
+    <section class="slide figura">
+      <h2>Slides</h2>
+      <p>These slides are already available in <a href="http://bit.ly/intro_prest">http://bit.ly/intro_prest</a></p>
+      <div class="imagem"><img src="../imagens/drawing-gopher.webp" alt="DRAWING GOPHER" loading="lazy" width="400" height="420"></div>
+      <p class="legenda"><i>credits by</i> <a href="https://github.com/ashleymcnamara/gophers">@ashleymcnamara</a></p>
+    </section>
+    <section class="slide">
+      <h2>Summary</h2>
+      <ul>
+        <li>Intro</li>
+        <li>Installation</li>
+        <li>Usage</li>
+        <li>Usage as framework</li>
+        <li>New features</li>
+      </ul>
+    </section>
+    <section class="slide secao">
+      <h2>Intro</h2>
+    </section>
+    <section class="slide figura">
+      <h2>Intro</h2>
+      <p>pREST is a way to serve a RESTful APIs for any database. Right now we support PostgreSQL and support to others databases such as MySQL are being developed by the community.</p>
+      <div class="imagem"><img src="../imagens/logo.webp" alt="logo" loading="lazy" width="350" height="350"></div>
+      <p><a href="http://github.com/prest">Organization</a> &amp; <a href="https://postgres.rest/">Docs</a></p>
+    </section>
+    <section class="slide">
+      <h2>Installation</h2>
+      <p>Using go get:</p>
+      <pre class="quebra">go get -u github.com/prest/prest</pre>
+      <p>with Homebrew:</p>
+      <pre class="quebra">brew install prest</pre>
+      <p>with docker:</p>
+      <pre class="quebra">docker pull prest/prest</pre>
+      <p>Executable:</p>
+      <p><a href="https://github.com/prest/prest/releases/tag/v0.3.0">Latest version</a></p>
+    </section>
+    <section class="slide secao">
+      <h2>Configuration</h2>
+    </section>
+    <section class="slide">
+      <h2>prest.toml</h2>
+      <pre style="font-size:14px">migrations = <span class="s">"</span><span class="s">./migrations</span><span class="s">"</span>
+queries = <span class="s">"</span><span class="s">./queries</span><span class="s">"</span>
+
+<span class="k">[</span><span class="k">http</span><span class="k">]</span>
+port = <span class="n">6000</span>
+
+<span class="k">[</span><span class="k">jwt</span><span class="k">]</span>
+key = <span class="s">"</span><span class="s">secret</span><span class="s">"</span>
+algo = <span class="s">"</span><span class="s">HS256</span><span class="s">"</span>
+
+<span class="k">[</span><span class="k">pg</span><span class="k">]</span>
+host = <span class="s">"</span><span class="s">127.0.0.1</span><span class="s">"</span>
+user = <span class="s">"</span><span class="s">postgres</span><span class="s">"</span>
+pass = <span class="s">"</span><span class="s">mypass</span><span class="s">"</span>
+port = <span class="n">5432</span>
+database = <span class="s">"</span><span class="s">prest</span><span class="s">"</span>
+
+<span class="k">[</span><span class="k">ssl</span><span class="k">]</span>
+mode = <span class="s">"</span><span class="s">disable</span><span class="s">"</span>
+sslcert = <span class="s">"</span><span class="s">./PATH</span><span class="s">"</span>
+sslkey = <span class="s">"</span><span class="s">./PATH</span><span class="s">"</span>
+sslrootcert = <span class="s">"</span><span class="s">./PATH</span><span class="s">"</span></pre>
+      <p>More datails at <a href="https://postgres.rest/configurations/#toml">docs</a></p>
+    </section>
+    <section class="slide">
+      <h2>Environment vars</h2>
+      <pre class="quebra" style="font-size:17px"><span class="c"># migrations
+</span>PREST_MIGRATIONS=<span class="s">"./migrations"</span>
+PREST_QUERIES=<span class="s">"./queries"</span>
+<span class="c"># http
+</span>PREST_HTTP_PORT=<span class="n">3000</span>
+<span class="c"># pg
+</span>PREST_PG_HOST=<span class="s">"127.0.0.1"</span>
+PREST_PG_USER=<span class="s">"postgres"</span>
+PREST_PG_PASS=<span class="s">"mypass"</span>
+PREST_PG_DATABASE=<span class="s">"prest"</span>
+PREST_PG_PORT=<span class="n">5432</span>
+<span class="c"># jwt
+</span>PREST_JWT_KEY=secret
+PREST_JWT_ALGO=HS256
+<span class="c"># ssl
+</span>PREST_SSL_MODE=<span class="s">"disable"</span>
+PREST_SSL_SSLCERT=<span class="s">"./path"</span>
+PREST_SSL_SSLKEY=<span class="s">"./path"</span>
+PREST_SSL_SSLROOTCERT=<span class="s">"./path"</span></pre>
+      <p>More datails at <a href="https://postgres.rest/configurations/#environment-vars">docs</a>.</p>
+    </section>
+    <section class="slide secao">
+      <h2>Usage</h2>
+    </section>
+    <section class="slide">
+      <h2>Migrations</h2>
+      <pre class="quebra" style="font-size:19px"><span class="c"># create new migration file in path
+</span>prest migrate create migration_file_xyz
+
+<span class="c"># apply all available migrations
+</span>prest migrate up
+
+<span class="c"># roll back all migrations
+</span>prest migrate down
+
+<span class="c"># roll back the most recently applied migration, then run it again.
+</span>prest migrate redo
+
+<span class="c"># run down and then up command
+</span>prest migrate reset
+
+<span class="c"># show the current migration version
+</span>prest migrate version</pre>
+      <p>More datails at <a href="https://postgres.rest/configurations/#migrations">docs</a>.</p>
+    </section>
+    <section class="slide">
+      <h2>CRUD</h2>
+      <p>Create</p>
+      <pre class="quebra">curl -X POST <span class="s">"localhost:3000/demo/public/person"</span> -d <span class="s">'{"name": "cassio", "age": 27}'</span>
+curl -X POST <span class="s">"localhost:3000/demo/public/person"</span> -d <span class="s">'{"name": "igor", "age": 31}'</span></pre>
+      <p>Read</p>
+      <pre class="quebra">curl -X GET <span class="s">"localhost:3000/demo/public/person"</span></pre>
+      <p>or</p>
+      <pre class="quebra">curl -X GET <span class="s">"localhost:3000/demo/public/person?name=cassio"</span></pre>
+    </section>
+    <section class="slide">
+      <h2>CRUD</h2>
+      <p>Update</p>
+      <pre class="quebra">curl -X PUT <span class="s">"localhost:3000/demo/public/person?name=igor"</span> -d <span class="s">'{"name": "igor", "age": 32}'</span></pre>
+      <p>or</p>
+      <pre class="quebra">curl -X PATCH <span class="s">"localhost:3000/demo/public/person?name=igor"</span> -d <span class="s">'{"age": 31}'</span></pre>
+      <p>Delete</p>
+      <pre class="quebra">curl -X DELETE <span class="s">"localhost:3000/demo/public/person?name=igor"</span></pre>
+      <p>More details at <a href="https://postgres.rest/query-statements/">docs</a>.</p>
+      <p>Code at <a href="http://github.com/cassiobotaro/demoprest">this repository</a>.</p>
+    </section>
+    <section class="slide menor">
+      <h2>Query statements</h2>
+      <p>FILTER</p>
+      <p>Equal</p>
+      <pre class="quebra" style="font-size:12px">curl -X GET <span class="s">"localhost:3000/demo/public/person?name=cassio"</span></pre>
+      <p>or</p>
+      <pre class="quebra" style="font-size:12px">curl -X GET <span class="s">"localhost:3000/demo/public/person?name=\$eq.cassio"</span></pre>
+      <p>Null or Not null</p>
+      <pre class="quebra" style="font-size:12px">curl -X GET <span class="s">"localhost:3000/demo/public/person?name=\$null"</span>
+curl -X GET <span class="s">"localhost:3000/demo/public/person?name=\$notnull"</span></pre>
+      <p>True or False</p>
+      <pre class="quebra" style="font-size:12px">curl -X GET <span class="s">"localhost:3000/demo/public/person?status=\$true"</span>
+curl -X GET <span class="s">"localhost:3000/demo/public/person?status=\$false"</span></pre>
+    </section>
+    <section class="slide">
+      <h2>Query statements</h2>
+      <p>Like</p>
+      <pre class="quebra">curl -X GET <span class="s">"localhost:3000/demo/public/person?name=\$like.cassio"</span></pre>
+      <p>etc</p>
+      <pre class="quebra">$gt, $gte, $lt, $lte, $ne, $in, $nin, $null, $notnull</pre>
+      <p>More details at <a href="https://postgres.rest/query-statements/#filter-where-with-jsonb-field/">docs</a>.</p>
+    </section>
+    <section class="slide">
+      <h2>Query statements</h2>
+      <p>ORDER BY</p>
+      <p>ASC</p>
+      <pre class="quebra">curl -X GET <span class="s">"localhost:3000/demo/public/person?_order=name"</span></pre>
+      <p>DESC</p>
+      <pre class="quebra">curl -X GET <span class="s">"localhost:3000/demo/public/person?_order=-name"</span></pre>
+      <p>More details at <a href="https://postgres.rest/query-statements/#order-by/">docs</a>.</p>
+    </section>
+    <section class="slide">
+      <h2>Query statements</h2>
+      <ul>
+        <li>JOIN</li>
+        <li>DISTINCT</li>
+        <li>GROUP BY</li>
+        <li>JSONB support</li>
+        <li>Database and schema operations (like `show all tables`)</li>
+      </ul>
+      <p>More details at <a href="https://postgres.rest/query-statements/">docs</a>.</p>
+    </section>
+    <section class="slide">
+      <h2>Table permissions</h2>
+      <p>For default the pREST will serve in publish mode, making all tables and views visible.<br>But using prest.toml you can configure read/write/delete permissions of each table.</p>
+      <pre><span class="k">[[</span><span class="k">access</span><span class="k">.</span><span class="k">tables</span><span class="k">]]</span>
+name = <span class="s">"</span><span class="s">person</span><span class="s">"</span>
+permissions = [<span class="s">"</span><span class="s">read</span><span class="s">"</span>, <span class="s">"</span><span class="s">write</span><span class="s">"</span>, <span class="s">"</span><span class="s">delete</span><span class="s">"</span>]
+fields = [<span class="s">"</span><span class="s">id</span><span class="s">"</span>, <span class="s">"</span><span class="s">name</span><span class="s">"</span>]</pre>
+    </section>
+    <section class="slide figura">
+      <h2>Other features</h2>
+      <pre class="quebra">- script
+- template
+- cors</pre>
+      <div class="imagem"><img src="../imagens/gopher-snacks.webp" alt="gopher snacks" loading="lazy" width="700" height="333"></div>
+      <p class="legenda"><i>credits by</i> <a href="https://github.com/ashleymcnamara/gophers">@ashleymcnamara</a></p>
+    </section>
+    <section class="slide secao">
+      <h2>Usage as framework</h2>
+    </section>
+    <section class="slide">
+      <h2>Ping</h2>
+      <pre style="font-size:16px"><span class="k">func</span> main() {
+    config.Load()
+
+    <span class="c">// Load Postgres Adapter</span>
+    postgres.Load()
+
+    <span class="c">// Get pREST app</span>
+    middlewares.GetApp()
+
+    <span class="c">// Get pPREST router</span>
+    r := router.Get()
+
+    <span class="c">// Register custom routes</span>
+    r.HandleFunc(<span class="s">"/ping"</span>, pong).Methods(<span class="s">"GET"</span>)
+
+    <span class="c">// Call pREST cmd</span>
+    cmd.Execute()
+}
+
+<span class="k">func</span> pong(w http.ResponseWriter, r *http.Request) {
+    w.Write([]<span class="k">byte</span>(<span class="s">"Pong!"</span>))
+}</pre>
+    </section>
+    <section class="slide secao">
+      <h2>New features</h2>
+    </section>
+    <section class="slide figura">
+      <h2>Batch insert</h2>
+      <pre class="quebra">curl -x POST <span class="s">"localhost:3000/batch/demo/public/person"</span> <span class="s">\
+</span>   -d @10000records.json -H <span class="s">"Prest-Batch-Method: copy"</span></pre>
+      <div class="imagem"><img src="../imagens/movinggopher.webp" alt="MovingGopher" loading="lazy" width="400" height="423"></div>
+      <p class="legenda"><i>credits by</i> <a href="https://github.com/ashleymcnamara/gophers">@ashleymcnamara</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Batch update</h2>
+      <p>Unfornately we decide to not implement this feature due to a performance limitation, but a draft can be founded <a href="https://gist.github.com/cassiobotaro/0999e201825969129fcec12fc28a03b9">here</a>.</p>
+      <div class="imagem"><img src="../imagens/lazygopher.webp" alt="LazyGopher" loading="lazy" width="350" height="406"></div>
+      <p class="legenda"><i>credits by</i> <a href="https://github.com/ashleymcnamara/gophers">@ashleymcnamara</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Mysql suppport (third party)</h2>
+      <p>This support is under development and can be followed by issue <a href="https://github.com/prest/prest/issues/239">prest/prest#239</a>.</p>
+      <div class="imagem"><img src="../imagens/go-build.webp" alt="GO BUILD" loading="lazy" width="400" height="400"></div>
+      <p class="legenda"><i>credits by</i> <a href="https://github.com/ashleymcnamara/gophers">@ashleymcnamara</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Conclusion</h2>
+      <div class="imagem"><img src="../imagens/doctor-strange-gopher.webp" alt="DOCTOR STRANGE GOPHER" loading="lazy" width="500" height="500"></div>
+    </section>
+    <section class="slide figura">
+      <h2>Questions?</h2>
+      <div class="imagem"><img src="../imagens/nerdy.webp" alt="NERDY" loading="lazy" width="400" height="407"></div>
+      <p class="legenda"><i>credits by</i> <a href="https://github.com/ashleymcnamara/gophers">@ashleymcnamara</a></p>
+    </section>
+  </main>
+  <nav lang="pt-br" aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>

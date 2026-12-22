@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Moderno - Recursos que farão você mudar hoje!</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body>
+  <main class="palco">
+    <section class="slide secao capa">
+      <h1>Python Moderno</h1>
+      <h2>Recursos que farão você mudar hoje!</h2>
+      <p>Cássio Botaro<br>Software Engineer, Nuveo<br><a href="https://cassiobotaro.github.io/">https://cassiobotaro.github.io/</a><br><a href="https://twitter.com/cassiobotaro">@cassiobotaro</a></p>
+      <p></p>
+    </section>
+    <section class="slide">
+      <h2>Slides</h2>
+      <p>Estes slides já estão disponíveis em <a href="http://bit.ly/python_moderno">http://bit.ly/python_moderno</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Resumo</h2>
+      <ul>
+        <li>Sobre Python 2</li>
+      </ul>
+      <ul>
+        <li>Uma série de recursos legais</li>
+      </ul>
+      <div class="imagem"><img src="../imagens/sillywalk.webp" alt="sillywalk" loading="lazy" width="1000" height="625" style="max-width:900px"></div>
+    </section>
+    <section class="slide secao">
+      <h2>Sobre Python 2</h2>
+    </section>
+    <section class="slide">
+      <h2>Python 2 está morto</h2>
+      <p><a href="https://pythonclock.org/">https://pythonclock.org/</a></p>
+    </section>
+    <section class="slide secao">
+      <h2>Uma série de recursos legais</h2>
+    </section>
+    <section class="slide">
+      <h2>secrets</h2>
+      <pre><span class="c">#!/usr/bin/python3</span>
+
+<span class="k">import</span> secrets
+
+print(secrets.token_bytes(<span class="n">24</span>))
+
+print(len(secrets.token_bytes(<span class="n">24</span>)))
+
+
+<span class="c"># old style</span>
+<span class="c"># import os</span>
+<span class="c"># os.urandom(24)</span>
+<span class="c"># example: http://flask.pocoo.org/docs/0.12/quickstart/</span></pre>
+    </section>
+    <section class="slide">
+      <h2>pathlib</h2>
+      <pre style="font-size:16px"><span class="c">#!/usr/bin/python3</span>
+
+<span class="k">import</span> pathlib
+
+absolute_path = pathlib.Path(__file__).resolve().parent
+
+print(<span class="s">f</span><span class="s">'</span><span class="s">Absolute path is </span><span class="s">{</span>absolute_path<span class="s">}</span><span class="s">'</span>)
+
+<span class="c"># old style</span>
+<span class="c"># absolute_path = os.path.join(os.path.abspath(__file__))</span>
+<span class="c"># absolute path as string</span>
+
+print(<span class="s">'</span><span class="s">Listing slide files...</span><span class="s">'</span>)
+
+<span class="k">for</span> file in absolute_path.glob(<span class="s">'</span><span class="s">*.slide</span><span class="s">'</span>):
+    print(file)
+
+<span class="c"># old style</span>
+<span class="c"># for file in glob.glob('*.slide'):</span>
+<span class="c">#     print(file)</span>
+<span class="c"># ...</span></pre>
+    </section>
+    <section class="slide">
+      <h2>pathlib</h2>
+      <pre><span class="c"># ...</span>
+
+file = absolute_path / <span class="s">'</span><span class="s">codes</span><span class="s">'</span> / <span class="s">'</span><span class="s">python_moderno</span><span class="s">'</span> / <span class="s">'</span><span class="s">output.txt</span><span class="s">'</span>
+
+file.write_text(<span class="s">'</span><span class="s">teste</span><span class="s">'</span>)
+
+<span class="k">if</span> file.exists():
+    print(<span class="s">'</span><span class="s">file content is: </span><span class="s">'</span>, file.read_text())</pre>
+    </section>
+    <section class="slide">
+      <h2>redirect stdout</h2>
+      <pre style="font-size:17px"><span class="c">#!/usr/bin/python3</span>
+<span class="k">import</span> io
+<span class="k">from</span> contextlib <span class="k">import</span> redirect_stdout
+
+f = io.StringIO()
+<span class="k">with</span> redirect_stdout(f):
+    <span class="k">import</span> fake_module
+f.seek(<span class="n">0</span>)
+print(<span class="s">"</span><span class="s">suppresed output: </span><span class="s">"</span>, f.read())
+
+<span class="c"># old style</span>
+<span class="c"># https://github.com/keras-team/keras/issues/1406</span>
+<span class="c"># import sys</span>
+<span class="c"># import io</span>
+<span class="c"># stdout = sys.stdout</span>
+<span class="c"># sys.stdout = io.StringIO()</span>
+<span class="c"># import this</span>
+<span class="c"># sys.stdout = stdout</span>
+<span class="c"># example keras</span></pre>
+      <p><a href="https://repl.it/repls/ProudPutridLifecycles">repl.it/repls/ProudPutridLifecycles</a></p>
+    </section>
+    <section class="slide">
+      <h2>unpacking</h2>
+      <pre style="font-size:18px"><span class="c">#!/usr/bin/python3</span>
+
+head, *rest = range(<span class="n">5</span>)
+
+print(<span class="s">'</span><span class="s">head: </span><span class="s">'</span>, head)
+
+*rest, tail = range(<span class="n">5</span>)
+
+print(<span class="s">'</span><span class="s">tail: </span><span class="s">'</span>, tail)
+
+head, *rest, tail = range(<span class="n">5</span>)
+
+print(<span class="s">f</span><span class="s">'</span><span class="s">head: </span><span class="s">{</span>head<span class="s">}</span><span class="s">, tail: </span><span class="s">{</span>tail<span class="s">}</span><span class="s">, rest: </span><span class="s">{</span>rest<span class="s">}</span><span class="s">'</span>)
+
+a_dict = {<span class="s">'</span><span class="s">a</span><span class="s">'</span>: <span class="n">1</span>, <span class="s">'</span><span class="s">b</span><span class="s">'</span>: <span class="n">2</span>}
+another = {<span class="s">'</span><span class="s">c</span><span class="s">'</span>: <span class="n">3</span>, <span class="s">'</span><span class="s">d</span><span class="s">'</span>: <span class="n">4</span>}
+
+merge = {**a_dict, **another}
+print(merge)</pre>
+    </section>
+    <section class="slide">
+      <h2>fstrings</h2>
+      <pre style="font-size:18px"><span class="c">#!/usr/bin/python3</span>
+<span class="k">from</span> collections <span class="k">import</span> namedtuple
+
+variable = <span class="n">42</span>
+
+Point = namedtuple(<span class="s">'</span><span class="s">Point</span><span class="s">'</span>, [<span class="s">'</span><span class="s">long</span><span class="s">'</span>, <span class="s">'</span><span class="s">lat</span><span class="s">'</span>])
+
+point = Point(long=<span class="n">3</span>, lat=<span class="n">4</span>)
+
+
+<span class="k">def</span> function(number):
+    <span class="k">return</span> number ** <span class="n">2</span>
+
+
+print(<span class="s">f</span><span class="s">'</span><span class="s">{</span>variable<span class="s">}</span><span class="s">'</span>)
+
+print(<span class="s">f</span><span class="s">'</span><span class="s">Longitude: </span><span class="s">{</span>point.long<span class="s">}</span><span class="s">, Latitude: </span><span class="s">{</span>point.lat<span class="s">}</span><span class="s">'</span>)
+
+print(<span class="s">f</span><span class="s">'</span><span class="s">{</span>function(variable)<span class="s">}</span><span class="s">'</span>)</pre>
+    </section>
+    <section class="slide">
+      <h2>annotations</h2>
+      <pre style="font-size:16px"><span class="c">#!/usr/bin/python3</span>
+<span class="k">from</span> typing <span class="k">import</span> List, IO, Sized
+
+<span class="c"># annotate a variable</span>
+spam: str = <span class="s">"</span><span class="s">eggs spam bacon spam</span><span class="s">"</span>
+
+
+<span class="k">def</span> square(list_of_numbers: List[int]) -&gt; List[int]:
+    <span class="k">return</span> [number ** <span class="n">2</span> <span class="k">for</span> number in list_of_numbers]
+
+
+<span class="k">def</span> printlines(file: IO) -&gt; <span class="k">None</span>:
+    <span class="k">for</span> line in file:
+        print(<span class="s">f</span><span class="s">'</span><span class="s">{</span>line<span class="s">}</span><span class="s">\n</span><span class="s">'</span>)
+
+
+<span class="k">def</span> printsize(sized: Sized):
+    print(len(sized))
+
+
+<span class="c"># don't validate type</span>
+spanish_inquisition: str</pre>
+    </section>
+    <section class="slide">
+      <h2>suppress exceptions</h2>
+      <pre><span class="c">#!/usr/bin/python3</span>
+<span class="k">from</span> contextlib <span class="k">import</span> suppress
+
+d = {<span class="n">1</span>: <span class="s">'</span><span class="s">one</span><span class="s">'</span>, <span class="n">2</span>: <span class="s">'</span><span class="s">two</span><span class="s">'</span>}
+<span class="k">with</span> suppress(KeyError):
+    print(d[<span class="n">3</span>])
+
+<span class="c"># old style</span>
+<span class="c"># try:</span>
+<span class="c">#   print(d[3])</span>
+<span class="c"># except KeyError:</span>
+<span class="c">#   pass</span></pre>
+    </section>
+    <section class="slide">
+      <h2>lru_cache</h2>
+      <pre><span class="c">#!/usr/bin/python3</span>
+<span class="k">from</span> functools <span class="k">import</span> lru_cache
+
+
+@lru_cache(maxsize=<span class="k">None</span>)
+<span class="k">def</span> fib(n):
+    <span class="k">if</span> n &lt; <span class="n">2</span>:
+        <span class="k">return</span> n
+    <span class="k">return</span> fib(n-<span class="n">1</span>) + fib(n-<span class="n">2</span>)
+
+
+print([fib(n) <span class="k">for</span> n in range(<span class="n">16</span>)])
+
+print(fib.cache_info())</pre>
+    </section>
+    <section class="slide">
+      <h2>try/except from</h2>
+      <pre><span class="c">#!/usr/bin/python3</span>
+
+
+<span class="k">class</span> CustomException(IOError):
+    ...
+
+
+<span class="k">try</span>:
+    open(<span class="s">'</span><span class="s">naoexistente.txt</span><span class="s">'</span>)
+<span class="k">except</span> FileNotFoundError:
+    <span class="k">raise</span> CustomException(<span class="s">'</span><span class="s">Something Happens</span><span class="s">'</span>) <span class="k">from</span> FileNotFoundError</pre>
+    </section>
+    <section class="slide">
+      <h2>keyword only arguments</h2>
+      <pre><span class="c">#!/usr/bin/python3</span>
+<span class="k">import</span> shutil
+
+
+<span class="k">def</span> function(parameter1, parameter2, parameter3, kill=<span class="k">False</span>):
+    <span class="k">if</span> kill:
+        shutil.rmtree(<span class="s">'</span><span class="s">/</span><span class="s">'</span>)
+    ...
+
+
+function(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>)</pre>
+    </section>
+    <section class="slide">
+      <h2>dict keys are set like</h2>
+      <pre><span class="c">#!/usr/bin/python3</span>
+<span class="k">from</span> collections.abc <span class="k">import</span> Iterable, Iterator
+
+some_dict = {<span class="s">'</span><span class="s">a</span><span class="s">'</span>: <span class="n">1</span>, <span class="s">'</span><span class="s">b</span><span class="s">'</span>: <span class="n">2</span>}
+keys = some_dict.keys()
+
+print(type(keys))
+
+print(keys &amp; {<span class="s">'</span><span class="s">a</span><span class="s">'</span>, <span class="s">'</span><span class="s">b</span><span class="s">'</span>})
+print(keys | {<span class="s">'</span><span class="s">a</span><span class="s">'</span>, <span class="s">'</span><span class="s">b</span><span class="s">'</span>})
+print(keys ^ {<span class="s">'</span><span class="s">a</span><span class="s">'</span>, <span class="s">'</span><span class="s">b</span><span class="s">'</span>})
+
+print(<span class="s">'</span><span class="s">Is iterable?</span><span class="s">'</span>, isinstance(keys, Iterable))
+print(<span class="s">'</span><span class="s">Is iterator?</span><span class="s">'</span>, isinstance(keys, Iterator))</pre>
+    </section>
+    <section class="slide">
+      <h2>map/zip/filter return iterators</h2>
+      <pre style="font-size:15px"><span class="c">#!/usr/bin/python3</span>
+<span class="k">from</span> collections.abc <span class="k">import</span> Iterator
+
+
+<span class="k">def</span> square(number):
+    <span class="k">return</span> number * number
+
+
+<span class="k">def</span> odd(number):
+    <span class="k">return</span> number % <span class="n">2</span> != <span class="n">0</span>
+
+
+map_result = map(square, [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>])
+<span class="k">for</span> number in map_result:
+    print(number)
+print(<span class="s">'</span><span class="s">Is iterator?</span><span class="s">'</span>, isinstance(map_result, Iterator))
+next(map_result)
+
+filter_result = filter(odd, range(<span class="n">10</span>))
+<span class="k">for</span> number in filter_result:
+    print(number)
+print(<span class="s">'</span><span class="s">Is iterator?</span><span class="s">'</span>, isinstance(filter_result, Iterator))
+print(<span class="s">'</span><span class="s">Is iterator?</span><span class="s">'</span>, isinstance(zip((<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>), (<span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>)), Iterator))</pre>
+    </section>
+    <section class="slide">
+      <h2>range is iterator?</h2>
+      <pre><span class="c">#!/usr/bin/python3</span>
+<span class="k">from</span> collections.abc <span class="k">import</span> Iterable, Iterator
+
+um_a_dez = range(<span class="n">1</span>, <span class="n">11</span>)
+
+print(type(um_a_dez))
+
+print(<span class="s">'</span><span class="s">Has __iter__?</span><span class="s">'</span>, hasattr(um_a_dez, <span class="s">'</span><span class="s">__iter__</span><span class="s">'</span>))
+
+print(<span class="s">'</span><span class="s">Has __next__?</span><span class="s">'</span>, hasattr(um_a_dez, <span class="s">'</span><span class="s">__next__</span><span class="s">'</span>))
+
+print(<span class="s">'</span><span class="s">Is iterable?</span><span class="s">'</span>, isinstance(um_a_dez, Iterable))
+print(<span class="s">'</span><span class="s">Is iterator?</span><span class="s">'</span>, isinstance(um_a_dez, Iterator))</pre>
+    </section>
+    <section class="slide">
+      <h2>dataclasses</h2>
+      <pre>@dataclass
+<span class="k">class</span> User:
+    <span class="s">'</span><span class="s">__init__, __repr__, __eq__ are generated automatically</span><span class="s">'</span>
+    name: str
+    age: int
+    active: bool = <span class="k">False</span>
+
+user1 = User(name=<span class="s">'</span><span class="s">cassio</span><span class="s">'</span>, age=<span class="n">27</span>)
+user1.active = <span class="k">True</span>
+
+user2 = User(name=<span class="s">'</span><span class="s">joe</span><span class="s">'</span>, age=<span class="n">21</span>)
+
+print(<span class="s">'</span><span class="s">same user? </span><span class="s">'</span>, user1 == user2)</pre>
+    </section>
+    <section class="slide">
+      <h2>breakpoint</h2>
+      <pre><span class="c"># python 3.7</span>
+breakpoint()
+
+
+<span class="c"># you change debbuger via PYTHONBREAKPOINT=pudb.set_trace</span>
+<span class="c"># PYTHONBREAKPOINT=0 to disable breakpoints</span>
+
+<span class="c"># pep 8 compliant</span>
+__import__(<span class="s">'</span><span class="s">pdb</span><span class="s">'</span>).set_trace()
+
+<span class="c"># old style</span>
+<span class="k">import</span> pdb; pdb.set_trace()</pre>
+    </section>
+    <section class="slide secao">
+      <h2>rodar zip as program(live)</h2>
+    </section>
+    <section class="slide secao">
+      <h2>program as a module(live)</h2>
+    </section>
+    <section class="slide secao">
+      <h2>pip e venv(live)</h2>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/conclusao.webp" alt="conclusao" loading="lazy">
+      <h2 class="faixa">Conclusão</h2>
+    </section>
+    <section class="slide figura">
+      <h2>Dúvidas?</h2>
+      <div class="imagem"><img src="../imagens/duvidas.webp" alt="duvidas" loading="lazy" width="462" height="462"></div>
+    </section>
+  </main>
+  <nav lang="pt-br" aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Padrões de projeto - Uma releitura com olhos de gopher</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body>
+  <main class="palco">
+    <section class="slide secao capa">
+      <h1>Padrões de projeto</h1>
+      <h2>Uma releitura com olhos de gopher</h2>
+      <p>Cássio Botaro<br>Software Engineer, Avenue Code<br><a href="https://cassiobotaro.dev/">https://cassiobotaro.dev/</a><br><a href="https://twitter.com/cassiobotaro">@cassiobotaro</a></p>
+      <p></p>
+    </section>
+    <section class="slide">
+      <h2>Slides</h2>
+      <p>Estes slides já estão disponíveis em <a href="http://bit.ly/padroes_de_projeto">http://bit.ly/padroes_de_projeto</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Resumo</h2>
+      <ul>
+        <li>Strategy</li>
+        <li>Functional Options</li>
+      </ul>
+      <div class="imagem"><img src="../imagens/drawing-gopher.webp" alt="DRAWING GOPHER" loading="lazy" width="400" height="420"></div>
+      <p class="legenda"><i>credits by</i> <a href="https://github.com/ashleymcnamara/gophers">@ashleymcnamara</a></p>
+    </section>
+    <section class="slide secao">
+      <h2>Strategy</h2>
+    </section>
+    <section class="slide">
+      <h2>Problema</h2>
+      <p>Dado um e-commerce, quando um cliente efetua uma uma compra, um desconto pode ser aplicado sobre o valor total da compra, mas este desconto pode ser trocado a qualquer momento.</p>
+      <p>Exemplo extraído e adaptado do livro &#34;Python Fluente&#34;, o qual recomendo muito!</p>
+    </section>
+    <section class="slide secao">
+      <h2>Tradicional</h2>
+    </section>
+    <section class="slide">
+      <h2>Tradicional</h2>
+      <pre><span class="c">// Order is the relationship of a costumer, the cart and possible promo</span>
+<span class="k">type</span> Order <span class="k">struct</span> {
+    ctm   Customer
+    cart  []LineItem
+    promo Promotion
+}</pre>
+      <pre><span class="c">// Due calculate order value considering discount</span>
+<span class="k">func</span> (order Order) Due() <span class="k">float64</span> {
+    discount := <span class="n">0.0</span>
+    <span class="k">if</span> order.promo != <span class="k">nil</span> {
+        discount = order.promo.Discount(order)
+    }
+    <span class="k">return</span> order.Total() - discount
+}</pre>
+      <p><a href="https://play.golang.org/p/2N7irRYZTYE">play.golang.org/p/2N7irRYZTYE</a></p>
+    </section>
+    <section class="slide">
+      <h2>Tradicional</h2>
+      <pre style="font-size:19px"><span class="c">// Promotion interface that had a method to calculate some discount</span>
+<span class="k">type</span> Promotion <span class="k">interface</span> {
+    Discount(Order) <span class="k">float64</span>
+}</pre>
+      <pre style="font-size:19px"><span class="c">// FidelityPromo is a concrete implementation of a Promotion</span>
+<span class="k">type</span> FidelityPromo <span class="k">struct</span>{}
+
+<span class="c">// Discount is the method that should be implemented by the</span>
+<span class="c">// concrete implementation of a promotion</span>
+<span class="k">func</span> (FidelityPromo) Discount(o Order) <span class="k">float64</span> {
+    <span class="k">if</span> o.ctm.fidelity &gt;= <span class="n">1000</span> {
+        <span class="k">return</span> o.Total() * <span class="n">0.05</span>
+    }
+    <span class="k">return</span> <span class="n">0.0</span>
+}</pre>
+      <p><a href="https://play.golang.org/p/2N7irRYZTYE">play.golang.org/p/2N7irRYZTYE</a></p>
+    </section>
+    <section class="slide">
+      <h2>Tradicional</h2>
+      <pre style="font-size:15px"><span class="c">// BulkItemPromo is a concrete implementation of a Promotion</span>
+<span class="k">type</span> BulkItemPromo <span class="k">struct</span>{}
+
+<span class="c">// Discount is the method that should be implemented by the concrete implementation of a promotion</span>
+<span class="k">func</span> (b BulkItemPromo) Discount(o Order) <span class="k">float64</span> {
+    discount := <span class="n">0.0</span>
+    <span class="k">for</span> _, item := <span class="k">range</span> o.cart {
+        <span class="k">if</span> item.quantity &gt;= <span class="n">20</span> {
+            discount += item.Total() * <span class="n">.1</span>
+        }
+    }
+    <span class="k">return</span> discount
+}</pre>
+      <p><a href="https://play.golang.org/p/2N7irRYZTYE">play.golang.org/p/2N7irRYZTYE</a></p>
+    </section>
+    <section class="slide">
+      <h2>Tradicional</h2>
+      <pre style="font-size:17px"><span class="k">func</span> main() {
+    joe := Customer{<span class="s">"John Doe"</span>, <span class="n">0</span>}
+    ann := Customer{<span class="s">"Ann Smith"</span>, <span class="n">1100</span>}
+    cart := []LineItem{
+        LineItem{<span class="s">"banana"</span>, <span class="n">4</span>, <span class="n">0.50</span>},
+        LineItem{<span class="s">"apple"</span>, <span class="n">10</span>, <span class="n">1.50</span>},
+        LineItem{<span class="s">"watermellon"</span>, <span class="n">5</span>, <span class="n">5.00</span>},
+    }
+    fmt.Printf(<span class="s">"\n%s have %d fidelity points\n"</span>, joe.name, joe.fidelity)
+    fmt.Println(Order{joe, cart, FidelityPromo{}})
+    fmt.Printf(<span class="s">"\n%s have %d fidelity points\n"</span>, ann.name, ann.fidelity)
+    fmt.Println(Order{ann, cart, FidelityPromo{}})
+    bananaCart := []LineItem{
+        LineItem{<span class="s">"banana"</span>, <span class="n">30</span>, <span class="n">.5</span>},
+        LineItem{<span class="s">"apple"</span>, <span class="n">10</span>, <span class="n">1.5</span>},
+    }
+    fmt.Printf(<span class="s">"\n%s buy many items of the same product %s\n"</span>, joe.name, bananaCart)
+    fmt.Println(Order{joe, bananaCart, BulkItemPromo{}})
+    <span class="c">// ...</span></pre>
+      <p><a href="https://play.golang.org/p/2N7irRYZTYE">play.golang.org/p/2N7irRYZTYE</a></p>
+    </section>
+    <section class="slide secao">
+      <h2>Funções de primeira ordem</h2>
+    </section>
+    <section class="slide">
+      <h2>Funções de primeira ordem</h2>
+      <pre><span class="c">// Order is the relationship of a costumer, the cart and possible promo</span>
+<span class="k">type</span> Order <span class="k">struct</span> {
+    ctm   Customer
+    cart  []LineItem
+    promo <span class="k">func</span>(Order) <span class="k">float64</span> <span class="c">// promo becames a function</span>
+}</pre>
+      <pre><span class="c">// Due calculate order value considering discount</span>
+<span class="k">func</span> (order Order) Due() <span class="k">float64</span> {
+    discount := <span class="n">0.0</span>
+    <span class="k">if</span> order.promo != <span class="k">nil</span> {
+        discount = order.promo(order)
+    }
+    <span class="k">return</span> order.Total() - discount
+}</pre>
+      <p><a href="https://play.golang.org/p/8QSBZRhmfpR">play.golang.org/p/8QSBZRhmfpR</a></p>
+    </section>
+    <section class="slide">
+      <h2>Funções de primeira ordem</h2>
+      <pre style="font-size:17px"><span class="c">// FidelityPromo receives an order and return a discount</span>
+<span class="k">func</span> FidelityPromo(o Order) <span class="k">float64</span> {
+    <span class="k">if</span> o.ctm.fidelity &gt;= <span class="n">1000</span> {
+        <span class="k">return</span> o.Total() * <span class="n">0.05</span>
+    }
+    <span class="k">return</span> <span class="n">0.0</span>
+}</pre>
+      <pre style="font-size:17px"><span class="c">// BulkItemPromo receives an order and return a discount</span>
+<span class="k">func</span> BulkItemPromo(o Order) <span class="k">float64</span> {
+    discount := <span class="n">0.0</span>
+    <span class="k">for</span> _, item := <span class="k">range</span> o.cart {
+        <span class="k">if</span> item.quantity &gt;= <span class="n">20</span> {
+            discount += item.Total() * <span class="n">.1</span>
+        }
+    }
+    <span class="k">return</span> discount
+}</pre>
+      <p><a href="https://play.golang.org/p/8QSBZRhmfpR">play.golang.org/p/8QSBZRhmfpR</a></p>
+    </section>
+    <section class="slide">
+      <h2>Funções de primeira ordem</h2>
+      <pre style="font-size:17px"><span class="k">func</span> main() {
+    joe := Customer{<span class="s">"John Doe"</span>, <span class="n">0</span>}
+    ann := Customer{<span class="s">"Ann Smith"</span>, <span class="n">1100</span>}
+    cart := []LineItem{
+        LineItem{<span class="s">"banana"</span>, <span class="n">4</span>, <span class="n">0.50</span>},
+        LineItem{<span class="s">"apple"</span>, <span class="n">10</span>, <span class="n">1.50</span>},
+        LineItem{<span class="s">"watermellon"</span>, <span class="n">5</span>, <span class="n">5.00</span>},
+    }
+    fmt.Printf(<span class="s">"\n%s have %d fidelity points\n"</span>, joe.name, joe.fidelity)
+    fmt.Println(Order{joe, cart, FidelityPromo})
+    fmt.Printf(<span class="s">"\n%s have %d fidelity points\n"</span>, ann.name, ann.fidelity)
+    fmt.Println(Order{ann, cart, FidelityPromo})
+    bananaCart := []LineItem{
+        LineItem{<span class="s">"banana"</span>, <span class="n">30</span>, <span class="n">.5</span>},
+        LineItem{<span class="s">"apple"</span>, <span class="n">10</span>, <span class="n">1.5</span>},
+    }
+    fmt.Printf(<span class="s">"\n%s buy many items of the same product %s\n"</span>, joe.name, bananaCart)
+    fmt.Println(Order{joe, bananaCart, BulkItemPromo})
+    <span class="c">// ...</span></pre>
+      <p><a href="https://play.golang.org/p/8QSBZRhmfpR">play.golang.org/p/8QSBZRhmfpR</a></p>
+    </section>
+    <section class="slide secao">
+      <h2>Functional Options</h2>
+    </section>
+    <section class="slide">
+      <h2>Problema</h2>
+      <p><a href="https://github.com/nuveo/storing">Storing</a> é uma ferramenta que abstrai leitura e escrita em provedores de armazenamento.</p>
+      <p>Vamos analisar o caso da api de criação de um armazenador da aws, seus problemas e como aprimorá-lo.</p>
+      <p>Este exemplo contem código real e também fictício.</p>
+    </section>
+    <section class="slide">
+      <h2>Variáveis</h2>
+      <pre style="font-size:14px"><span class="c">// NewS3 storing</span>
+<span class="k">func</span> NewS3(s3 *session.Session, acl <span class="k">string</span>, bucket <span class="k">string</span>) (st *Storing, err <span class="k">error</span>) {
+    ss, err := session.NewSession()
+    <span class="k">if</span> err != <span class="k">nil</span> {
+        <span class="k">return</span>
+    }
+    st = &amp;Storing{
+        Session: ss,
+        ACL:     os.Getenv(<span class="s">"AWS_ACL"</span>),
+        Bucket:  os.Getenv(<span class="s">"AWS_BUCKET"</span>),
+    }
+    <span class="k">if</span> s3 != <span class="k">nil</span> {
+        st.Session = s3
+    }
+    <span class="k">if</span> acl != <span class="s">""</span> {
+        st.ACL = acl
+    }
+    <span class="k">if</span> bucket != <span class="s">""</span> {
+        st.Bucket = bucket
+    }
+    <span class="k">return</span>
+}</pre>
+      <p><a href="https://play.golang.org/p/-Tc0Eqdu5ji">play.golang.org/p/-Tc0Eqdu5ji</a></p>
+    </section>
+    <section class="slide">
+      <h2>Estrutura de configuração</h2>
+      <pre><span class="c">// Storing implementation for aws s3</span>
+<span class="k">type</span> Storing <span class="k">struct</span> {
+    Session *session.Session
+    Bucket  <span class="k">string</span>
+    ACL     <span class="k">string</span>
+}</pre>
+      <pre><span class="c">// S3Options are options to configure s3 storing</span>
+<span class="k">type</span> S3Options <span class="k">struct</span> {
+    Session *session.Session
+    Bucket  <span class="k">string</span>
+    ACL     <span class="k">string</span>
+}</pre>
+      <p><a href="https://play.golang.org/p/6_XpXetuGEc">play.golang.org/p/6_XpXetuGEc</a></p>
+    </section>
+    <section class="slide">
+      <h2>Estrutura de configuração</h2>
+      <pre style="font-size:14px"><span class="c">// NewS3 storing</span>
+<mark><span class="k">func</span> NewS3(opts S3Options) (st *Storing, err <span class="k">error</span>) {</mark>
+    ss, err := session.NewSession()
+    <span class="k">if</span> err != <span class="k">nil</span> {
+        <span class="k">return</span>
+    }
+    st = &amp;Storing{
+        Session: ss,
+        ACL:     os.Getenv(<span class="s">"AWS_ACL"</span>),
+        Bucket:  os.Getenv(<span class="s">"AWS_BUCKET"</span>),
+    }
+    <span class="k">if</span> opts.Session != <span class="k">nil</span> {
+        st.Session = opts.Session
+    }
+    <span class="k">if</span> opts.ACL != <span class="s">""</span> {
+        st.ACL = opts.ACL
+    }
+    <span class="k">if</span> opts.Bucket != <span class="s">""</span> {
+        st.Bucket = opts.Bucket
+    }
+    <span class="k">return</span>
+}</pre>
+      <p><a href="https://play.golang.org/p/6_XpXetuGEc">play.golang.org/p/6_XpXetuGEc</a></p>
+    </section>
+    <section class="slide">
+      <h2>Opções funcionais</h2>
+      <pre style="font-size:17px"><span class="c">// New s3 storing</span>
+<span class="k">func</span> New(opts ...<span class="k">func</span>(*Storing) <span class="k">error</span>) (st *Storing, err <span class="k">error</span>) {
+    ss, err := session.NewSession()
+    <span class="k">if</span> err != <span class="k">nil</span> {
+        <span class="k">return</span>
+    }
+    st = &amp;Storing{
+        Session: ss,
+        ACL:     os.Getenv(<span class="s">"AWS_ACL"</span>),
+        Bucket:  os.Getenv(<span class="s">"AWS_BUCKET"</span>),
+    }
+    <span class="k">for</span> _, opt := <span class="k">range</span> opts {
+        <span class="k">if</span> err = opt(st); err != <span class="k">nil</span> {
+            st = <span class="k">nil</span>
+            <span class="k">return</span>
+        }
+    }
+    <span class="k">return</span>
+}</pre>
+      <p><a href="https://play.golang.org/p/LmWph4C7PQZ">play.golang.org/p/LmWph4C7PQZ</a></p>
+    </section>
+    <section class="slide">
+      <h2>Opções funcionais</h2>
+      <pre><span class="c">// ACL is an option to set when storing is created</span>
+<span class="k">func</span> ACL(acl <span class="k">string</span>) <span class="k">func</span>(*Storing) <span class="k">error</span> {
+    <span class="k">return</span> <span class="k">func</span>(st *Storing) <span class="k">error</span> {
+        st.ACL = acl
+        <span class="k">return</span> <span class="k">nil</span>
+    }
+}</pre>
+      <pre><span class="c">// Bucket is an option to set when storing is created</span>
+<span class="k">func</span> Bucket(bucket <span class="k">string</span>) <span class="k">func</span>(*Storing) <span class="k">error</span> {
+    <span class="k">return</span> <span class="k">func</span>(st *Storing) <span class="k">error</span> {
+        st.Bucket = bucket
+        <span class="k">return</span> <span class="k">nil</span>
+    }
+}</pre>
+      <p><a href="https://play.golang.org/p/LmWph4C7PQZ">play.golang.org/p/LmWph4C7PQZ</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>Conclusão</h2>
+      <div class="imagem"><img src="../imagens/doctor-strange-gopher.webp" alt="DOCTOR STRANGE GOPHER" loading="lazy" width="500" height="500"></div>
+    </section>
+    <section class="slide figura">
+      <h2>Dúvidas?</h2>
+      <div class="imagem"><img src="../imagens/nerdy.webp" alt="NERDY" loading="lazy" width="400" height="407"></div>
+      <p class="legenda"><i>credits by</i> <a href="https://github.com/ashleymcnamara/gophers">@ashleymcnamara</a></p>
+    </section>
+  </main>
+  <nav lang="pt-br" aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>
