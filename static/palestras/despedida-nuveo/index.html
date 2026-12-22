@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Despedida Nuveo - Um compilado de informações importantes</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body>
+  <main class="palco">
+    <section class="slide secao capa">
+      <h1>Despedida Nuveo</h1>
+      <h2>Um compilado de informações importantes</h2>
+      <p>Cássio Botaro<br>Software Engineer, Nuveo<br><a href="https://cassiobotaro.dev/">https://cassiobotaro.dev/</a><br><a href="https://twitter.com/cassiobotaro">@cassiobotaro</a></p>
+      <p></p>
+    </section>
+    <section class="slide">
+      <h2>Slides</h2>
+      <p>Estes slides já estão disponíveis em <a href="http://bit.ly/despedida_nuveo">http://bit.ly/despedida_nuveo</a></p>
+    </section>
+    <section class="slide">
+      <h2>Resumo</h2>
+      <ul>
+        <li>TDD</li>
+        <li>Testes de integração</li>
+        <li>Refatoração</li>
+        <li>Arquitetura limpa</li>
+      </ul>
+    </section>
+    <section class="slide secao">
+      <h2>TDD</h2>
+    </section>
+    <section class="slide figura">
+      <h2>Definição</h2>
+      <p>Desenvolvimento guiado por testes (Test Driven Development) é uma técnica de desenvolvimento de software que baseia em um ciclo curto de repetições: <br>Primeiramente o desenvolvedor escreve um caso de teste automatizado que define uma melhoria desejada ou uma nova funcionalidade. Então, é produzido código que possa ser validado pelo teste para posteriormente o código ser refatorado para um código sob padrões aceitáveis.</p>
+      <div class="imagem"><img src="../imagens/tdd.webp" alt="tdd" loading="lazy" width="447" height="350"></div>
+    </section>
+    <section class="slide">
+      <h2>Testes</h2>
+      <pre><span class="k">def</span> test_listar_tarefas_deve_retornar_status_200():
+    app.config[<span class="s">'</span><span class="s">TESTING</span><span class="s">'</span>] = <span class="k">True</span>
+    <span class="k">with</span> app.test_client() <span class="k">as</span> cliente:
+        resposta = cliente.get(<span class="s">'</span><span class="s">/tarefas</span><span class="s">'</span>)
+        <span class="k">assert</span> resposta.status_code == <span class="n">200</span></pre>
+      <p class="legenda">Nossa listagem de tarefas, se bem sucedida, deve retornar o código de status 200 OK.</p>
+    </section>
+    <section class="slide">
+      <h2>Código</h2>
+      <pre><span class="k">from</span> flask <span class="k">import</span> Flask
+
+app = Flask(<span class="s">"</span><span class="s">Gerenciador</span><span class="s">"</span>)</pre>
+      <p class="legenda">Vamos resolver o problema criando nossa aplicação</p>
+    </section>
+    <section class="slide">
+      <h2>Código</h2>
+      <pre><span class="k">from</span> flask <span class="k">import</span> Flask
+
+app = Flask(<span class="s">"</span><span class="s">Gerenciador</span><span class="s">"</span>)
+
+@app.route(<span class="s">'</span><span class="s">/tarefas</span><span class="s">'</span>)
+<span class="k">def</span> listar():
+    <span class="k">return</span> <span class="s">'</span><span class="s">'</span></pre>
+      <p class="legenda">Precisamos também definir a rota de listagem das tarefas</p>
+    </section>
+    <section class="slide">
+      <h2>Testes</h2>
+      <pre><span class="k">def</span> test_listar_tarefas_deve_ter_formato_json():
+    app.config[<span class="s">'</span><span class="s">TESTING</span><span class="s">'</span>] = <span class="k">True</span>
+    <span class="k">with</span> app.test_client() <span class="k">as</span> cliente:
+        resposta = cliente.get(<span class="s">'</span><span class="s">/tarefas</span><span class="s">'</span>)
+        <span class="k">assert</span> resposta.content_type == <span class="s">'</span><span class="s">application/json</span><span class="s">'</span></pre>
+      <p class="legenda">Cabeçalho deve indicar que o retorno da api será em formato json</p>
+    </section>
+    <section class="slide">
+      <h2>Código</h2>
+      <pre><span class="k">from</span> flask <span class="k">import</span> Flask, jsonify
+
+app = Flask(<span class="s">"</span><span class="s">Gerenciador</span><span class="s">"</span>)
+
+@app.route(<span class="s">'</span><span class="s">/tarefas</span><span class="s">'</span>)
+<span class="k">def</span> listar():
+    <span class="k">return</span> jsonify()</pre>
+      <p class="legenda">flask já possui uma função para nos auxiliar</p>
+    </section>
+    <section class="slide">
+      <h2>Testes</h2>
+      <pre><span class="k">def</span> test_lista_de_tarefas_vazia_retorna_lista_vazia():
+    app.config[<span class="s">'</span><span class="s">TESTING</span><span class="s">'</span>] = <span class="k">True</span>
+    <span class="k">with</span> app.test_client() <span class="k">as</span> cliente:
+        resposta = cliente.get(<span class="s">'</span><span class="s">/tarefas</span><span class="s">'</span>)
+        <span class="k">assert</span> resposta.json == []</pre>
+      <p class="legenda">sem adicionar tarefas, o retorno deve ser uma lista vazia</p>
+    </section>
+    <section class="slide">
+      <h2>Código</h2>
+      <pre><span class="k">from</span> flask <span class="k">import</span> Flask, jsonify
+
+app = Flask(<span class="s">'</span><span class="s">Gerenciador</span><span class="s">'</span>)
+
+
+@app.route(<span class="s">'</span><span class="s">/tarefas</span><span class="s">'</span>)
+<span class="k">def</span> listar():
+    <span class="k">return</span> jsonify([])</pre>
+    </section>
+    <section class="slide">
+      <h2>Testes</h2>
+      <pre><span class="k">def</span> test_lista_de_tarefas_nao_vazia_retorna_conteudo():
+    tarefas.append({<span class="s">'</span><span class="s">id</span><span class="s">'</span>: <span class="n">1</span>, <span class="s">'</span><span class="s">titulo</span><span class="s">'</span>: <span class="s">'</span><span class="s">tarefa 1</span><span class="s">'</span>,
+                    <span class="s">'</span><span class="s">descricao</span><span class="s">'</span>: <span class="s">'</span><span class="s">tarefa de numero 1</span><span class="s">'</span>, <span class="s">'</span><span class="s">estado</span><span class="s">'</span>: <span class="k">False</span>})
+    app.config[<span class="s">'</span><span class="s">TESTING</span><span class="s">'</span>] = <span class="k">True</span>
+    <span class="k">with</span> app.test_client() <span class="k">as</span> cliente:
+        resposta = cliente.get(<span class="s">'</span><span class="s">/tarefas</span><span class="s">'</span>)
+        <span class="k">assert</span> resposta.json == [{
+            <span class="s">'</span><span class="s">id</span><span class="s">'</span>: <span class="n">1</span>,
+            <span class="s">'</span><span class="s">titulo</span><span class="s">'</span>: <span class="s">'</span><span class="s">tarefa 1</span><span class="s">'</span>,
+            <span class="s">'</span><span class="s">descricao</span><span class="s">'</span>: <span class="s">'</span><span class="s">tarefa de numero 1</span><span class="s">'</span>,
+            <span class="s">'</span><span class="s">estado</span><span class="s">'</span>: <span class="k">False</span>}]
+    tarefas.clear()</pre>
+      <p class="legenda">ao adicionar uma tarefa, devo retornar-la</p>
+    </section>
+    <section class="slide">
+      <h2>Código</h2>
+      <pre><span class="k">from</span> flask <span class="k">import</span> Flask, jsonify
+
+app = Flask(<span class="s">'</span><span class="s">Gerenciador</span><span class="s">'</span>)
+
+tarefas = []
+
+
+@app.route(<span class="s">'</span><span class="s">/tarefas</span><span class="s">'</span>)
+<span class="k">def</span> listar():
+    <span class="k">return</span> jsonify(tarefas)</pre>
+    </section>
+    <section class="slide secao">
+      <h2>Vamos codificar juntos</h2>
+    </section>
+    <section class="slide secao">
+      <h2>Testes de integração + Refatoração + Arquitetura limpa</h2>
+    </section>
+    <section class="slide figura">
+      <h2>Conclusão</h2>
+      <div class="imagem"><img src="../imagens/doctor-strange-gopher.webp" alt="DOCTOR STRANGE GOPHER" loading="lazy" width="500" height="500"></div>
+    </section>
+    <section class="slide figura">
+      <h2>Dúvidas?</h2>
+      <div class="imagem"><img src="../imagens/nerdy.webp" alt="NERDY" loading="lazy" width="400" height="407"></div>
+      <p class="legenda"><i>credits by</i> <a href="https://github.com/ashleymcnamara/gophers">@ashleymcnamara</a></p>
+    </section>
+    <section class="slide">
+      <h2>Referências</h2>
+      <p><a href="http://bit.ly/do-zero-a-implantacao-meetup-do">bit.ly/do-zero-a-implantacao-meetup-do</a></p>
+      <p><a href="https://leanpub.com/clean-architectures-in-python">leanpub.com/clean-architectures-in-python</a></p>
+    </section>
+  </main>
+  <nav lang="pt-br" aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>

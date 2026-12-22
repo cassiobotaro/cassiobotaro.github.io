@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poop 💩 - Programação orientada a objetos com Python</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body>
+  <main class="palco">
+    <section class="slide secao capa">
+      <h1>Poop 💩</h1>
+      <h2>Programação orientada a objetos com Python</h2>
+      <p>Cássio Botaro<br>Desenvolvedor, Magazine Luiza<br><a href="https://cassiobotaro.dev">https://cassiobotaro.dev</a><br><a href="https://twitter.com/cassiobotaro">@cassiobotaro</a></p>
+      <p></p>
+    </section>
+    <section class="slide">
+      <h2>Slides</h2>
+      <p>Estes slides já estão disponíveis em <a href="http://bit.ly/poop-canal-do-regis">http://bit.ly/poop-canal-do-regis</a>.</p>
+    </section>
+    <section class="slide">
+      <h2>Avisos importantes ⚠️</h2>
+      <ul>
+        <li>Não discutiremos &#34;Funcional vs Orientação a objetos&#34;;</li>
+      </ul>
+      <ul>
+        <li>Não é um curso completo sobre o assunto;</li>
+      </ul>
+      <ul>
+        <li>Tem o propósito de ser didática.</li>
+      </ul>
+      <p>Todas as opniões contidas aqui representam a opnião do autor.</p>
+    </section>
+    <section class="slide figura">
+      <h2>Agenda</h2>
+      <ul>
+        <li>Objetos e mensagens</li>
+      </ul>
+      <ul>
+        <li>FizzBuzz (Influenciado por smalltalk)</li>
+      </ul>
+      <ul>
+        <li>Relação entre objetos</li>
+      </ul>
+      <p>continua...</p>
+      <div class="imagem"><img src="../imagens/sillywalk.webp" alt="sillywalk" loading="lazy" width="1000" height="625" style="max-width:800px"></div>
+    </section>
+    <section class="slide figura">
+      <h2>Agenda</h2>
+      <ul>
+        <li>Lights out (game)</li>
+      </ul>
+      <ul>
+        <li>Objetos e múltiplos comportamentos</li>
+      </ul>
+      <ul>
+        <li>Mini Duck Simulator</li>
+      </ul>
+      <p>Por fim um espaço aberto para tirarem dúvidas.</p>
+      <div class="imagem"><img src="../imagens/sillywalk.webp" alt="sillywalk" loading="lazy" width="1000" height="625" style="max-width:800px"></div>
+    </section>
+    <section class="slide secao">
+      <h2>Objetos e mensagens</h2>
+    </section>
+    <section class="slide">
+      <h2>Objetos</h2>
+      <pre style="font-size:18px"><span class="c"># envia uma mensagem ao objeto 1 para invocar o método bit_length</span>
+(<span class="n">1</span>).bit_length()
+
+<span class="c"># outro jeito de fazer a mesma coisa</span>
+getattr(<span class="n">1</span>, <span class="s">"</span><span class="s">bit_length</span><span class="s">"</span>)()
+
+<span class="c"># invoca a função embutida str no objeto 1, retornando um objeto string</span>
+str(<span class="n">1</span>)
+
+<span class="c"># podemos invocar a função dunder str, é equivalente, mas não é recomendada</span>
+(<span class="n">1</span>).__str__()
+
+<span class="c"># envia uma mensagem ao objeto que invoca um método</span>
+getattr(<span class="n">1</span>, <span class="s">"</span><span class="s">__str__</span><span class="s">"</span>)()
+
+<span class="c"># podemos acessar o "molde" utilizado para construir o objeto</span>
+(<span class="n">1</span>).__class__
+
+<span class="c"># o que mais abstraimos em classes?</span></pre>
+    </section>
+    <section class="slide">
+      <h2>Estados e encapsulamento</h2>
+      <pre><span class="k">class</span> Dog:
+    <span class="c"># variável de classe, compartilhada por todas as instâncias</span>
+    kind = <span class="s">'</span><span class="s">canine</span><span class="s">'</span>
+
+    <span class="k">def</span> __init__(self, name):
+        <span class="c"># variável de instância única para cada instância</span>
+        self.name = name
+
+
+d = Dog(<span class="s">'</span><span class="s">Fido</span><span class="s">'</span>)
+e = Dog(<span class="s">'</span><span class="s">Buddy</span><span class="s">'</span>)
+print(d.name)
+print(e.name)
+print(d.kind)
+print(e.kind)</pre>
+    </section>
+    <section class="slide figura">
+      <h2>FizzBuzz (Influenciado por smalltalk)</h2>
+      <div class="imagem"><img src="../imagens/fizzbuzz.webp" alt="fizzbuzz" loading="lazy" width="1000" height="513"></div>
+    </section>
+    <section class="slide secao">
+      <h2>Relação entre objetos</h2>
+    </section>
+    <section class="slide">
+      <h2>Herança</h2>
+      <pre style="font-size:19px"><span class="k">class</span> Cell(tkinter.Button):
+
+    ON_COLOR = <span class="s">'</span><span class="s">yellow</span><span class="s">'</span>
+    OFF_COLOR = <span class="s">'</span><span class="s">blue</span><span class="s">'</span>
+
+    <span class="k">def</span> __init__(self):
+        super().__init__()
+        self.__state = <span class="s">"</span><span class="s">on</span><span class="s">"</span>
+        self.turn_on()
+        self.config(height=<span class="n">5</span>)
+        self.config(width=<span class="n">10</span>)
+        self.configure(command=self.toggle_state)
+
+    <span class="k">def</span> turn_on(self):
+        self.__state = <span class="s">"</span><span class="s">on</span><span class="s">"</span>
+        self.configure(bg=Cell.ON_COLOR)
+        self.configure(activebackground=Cell.ON_COLOR)
+        self.configure(relief=tkinter.RAISED)</pre>
+    </section>
+    <section class="slide">
+      <h2>Composição</h2>
+      <pre><span class="k">class</span> Game(tkinter.Frame):
+    <span class="k">def</span> __init__(self, master=<span class="k">None</span>, cnf={}, **kw):
+        super().__init__(master=<span class="k">None</span>, cnf={}, **kw)
+        self.master.title(<span class="s">"</span><span class="s">Lights out</span><span class="s">"</span>)
+        self.cells = []
+        <span class="k">for</span> x in range(self.cells_per_side):
+            line = []
+            <span class="k">for</span> y in range(self.cells_per_side):
+                line.append(self.new_cell_at(x, y))
+            self.cells.append(line)
+
+    <span class="k">def</span> new_cell_at(self, x, y):
+        c = Cell()
+        c.grid(row=x, column=y)
+        c.set_command(partial(self.toggle_neighbours_of_cell_at, x, y))
+        <span class="k">return</span> c</pre>
+    </section>
+    <section class="slide figura">
+      <h2>Lights out (game)</h2>
+      <div class="imagem"><img src="../imagens/lights-out.webp" alt="lights out" loading="lazy" width="344" height="352"></div>
+    </section>
+    <section class="slide secao">
+      <h2>Objetos e múltiplos comportamentos</h2>
+    </section>
+    <section class="slide">
+      <h2>Polimorfismo</h2>
+      <pre style="font-size:18px"><span class="c"># Cria instâncias de patos</span>
+print(<span class="s">"</span><span class="s">Mallard duck</span><span class="s">"</span>)
+mallard = MallardDuck()
+mallard.perform_quack()
+mallard.perform_fly()
+
+print(<span class="s">"</span><span class="s">Rubber duck</span><span class="s">"</span>)
+rubber = RubberDuck()
+rubber.perform_quack()
+rubber.perform_fly()
+<span class="c"># ...</span></pre>
+      <pre style="font-size:18px"><span class="c"># polimorfismo</span>
+<span class="c"># todos os patos podem voar e se mostrar na tela</span>
+print(<span class="s">"</span><span class="s">Display all ducks</span><span class="s">"</span>)
+<span class="k">for</span> duck in (mallard, rubber, decoy, model):
+    duck.display()
+    duck.swin()</pre>
+    </section>
+    <section class="slide figura">
+      <h2>Mini Duck Simulator</h2>
+      <div class="imagem"><img src="../imagens/ducks.webp" alt="ducks" loading="lazy" width="357" height="507"></div>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/conclusao.webp" alt="conclusao" loading="lazy">
+      <h2 class="faixa">Conclusão</h2>
+    </section>
+    <section class="slide figura">
+      <h2>Dúvidas?</h2>
+      <div class="imagem"><img src="../imagens/duvidas.webp" alt="duvidas" loading="lazy" width="462" height="462"></div>
+    </section>
+  </main>
+  <nav lang="pt-br" aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>

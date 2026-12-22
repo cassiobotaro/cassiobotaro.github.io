@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Python to Go - from python import gopher</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body>
+  <main class="palco">
+    <section class="slide secao capa">
+      <h1>From Python to Go</h1>
+      <h2>from python import gopher</h2>
+      <p>Cássio Botaro<br>Backend Developer, Nuveo<br><a href="https://cassiobotaro.github.io/">https://cassiobotaro.github.io/</a><br><a href="https://twitter.com/cassiobotaro">@cassiobotaro</a></p>
+      <p></p>
+    </section>
+    <section class="slide figura">
+      <h2>About me</h2>
+      <div class="imagem"><img src="../imagens/logo-grupython.webp" alt="logo grupython" loading="lazy" width="600" height="375" style="max-width:1000px"></div>
+      <p class="legenda"><i>Creator of</i> <a href="https://www.facebook.com/grupython.ufla/">Grupython Ufla</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>About me</h2>
+      <div class="imagem"><img src="../imagens/pythonmg.webp" alt="pythonmg" loading="lazy" width="400" height="412"></div>
+      <p class="legenda"><i>Active member at</i> <a href="https://pythonmg.github.io/">Minas Gerais Python Users Group</a></p>
+    </section>
+    <section class="slide figura">
+      <h2>About me</h2>
+      <div class="imagem"><img src="../imagens/nuveo.webp" alt="nuveo" loading="lazy" width="1000" height="533" style="max-width:1000px"></div>
+      <p class="legenda"><i>Backend Developer at</i> <a href="https://www.nuveo.com.br/">Nuveo</a></p>
+    </section>
+    <section class="slide">
+      <h2>Disclaimer</h2>
+      <ul>
+        <li>This will not be a tutorial</li>
+        <li>This will not  be a flamewar &#34;python vs go&#34;</li>
+        <li>You will not need to know python</li>
+      </ul>
+    </section>
+    <section class="slide">
+      <h2>Summary</h2>
+      <ul>
+        <li>Error Handling</li>
+        <li>Closures</li>
+        <li>OOP</li>
+        <li>Generator</li>
+        <li>Concurrency</li>
+        <li>Missing features</li>
+      </ul>
+    </section>
+    <section class="slide figura">
+      <h2>Exception Handling</h2>
+      <p>Exception handling is the process of responding to the occurrence, during computation, of exceptions – anomalous or exceptional conditions requiring special processing – often <b>changing</b> <b>the</b> <b>normal</b> <b>flow</b> <b>of</b> <b>program</b> <b>execution</b>.</p>
+      <div class="imagem"><img src="../imagens/error.webp" alt="error" loading="lazy" width="500" height="296"></div>
+    </section>
+    <section class="slide">
+      <h2>Exception Handling</h2>
+      <pre style="font-size:18px"><span class="c">#!/usr/bin/python3</span>
+
+
+<span class="c"># let's write a function that handles an exception</span>
+<span class="k">def</span> unsafe_division(number1, number2):
+    <span class="s">'''Divide number1 by the number2.'''</span>
+    <span class="k">return</span> number1 / number2
+
+
+<span class="k">def</span> main():
+    <span class="s">'''Will handle an exception.'''</span>
+    <span class="k">try</span>:
+        print(unsafe_division(<span class="n">3</span>, <span class="n">0</span>))
+    <span class="k">except</span> ZeroDivisionError <span class="k">as</span> exc:
+        print(exc)
+    print(<span class="s">"</span><span class="s">Good bye!</span><span class="s">"</span>)
+
+<span class="k">if</span> __name__ == <span class="s">"</span><span class="s">__main__</span><span class="s">"</span>:
+    main()</pre>
+    </section>
+    <section class="slide">
+      <h2>Exception Handling</h2>
+      <pre style="font-size:16px"><span class="k">package</span> main
+
+<span class="k">import</span> <span class="s">"fmt"</span>
+<span class="k">import</span> <span class="s">"log"</span>
+
+<span class="c">// Unsafe division divide number1 by the number2.</span>
+<span class="k">func</span> Unsafe_division(number1, number2 <span class="k">int</span>) (<span class="k">int</span>, <span class="k">error</span>) {
+<mark>    <span class="k">if</span> number2 == <span class="n">0</span> {</mark>
+<mark>        <span class="k">return</span> <span class="n">0</span>, fmt.Errorf(<span class="s">"integer division or modulo by zero"</span>)</mark>
+<mark>    }</mark>
+    <span class="k">return</span> number1 / number2, <span class="k">nil</span>
+}
+
+<span class="c">// Main handles an exception.</span>
+<span class="k">func</span> main() {
+    res, err := Unsafe_division(<span class="n">3</span>, <span class="n">0</span>)
+    <span class="k">if</span> err != <span class="k">nil</span> {
+        log.Fatal(err)
+    }
+    fmt.Println(res)
+    fmt.Println(<span class="s">"Good bye!"</span>)
+}</pre>
+    </section>
+    <section class="slide figura">
+      <h2>Closures</h2>
+      <p>Closures (also lexical closures or function closures) are techniques for implementing lexically scoped name binding in languages with first-class functions. Operationally, a closure is a record storing a function together with an environment. A mapping associating each free variable of the function (variables that are used locally, but defined in an enclosing scope) with the value or reference to which the name was bound when the closure was created.</p>
+      <div class="imagem"><img src="../imagens/closure.webp" alt="closure" loading="lazy" width="300" height="337"></div>
+    </section>
+    <section class="slide">
+      <h2>Closures</h2>
+      <pre><span class="c">#!/usr/bin/python3</span>
+
+
+<span class="k">def</span> integer_sequence():
+    <span class="s">'''Returns a sequence of integers'''</span>
+    i = <span class="n">0</span>
+    <span class="k">def</span> sequence():
+        <span class="k">nonlocal</span> i
+        i += <span class="n">1</span>
+        <span class="k">return</span> i
+    <span class="k">return</span> sequence
+
+next_int = integer_sequence()
+print(next_int())
+print(next_int())
+print(next_int())</pre>
+    </section>
+    <section class="slide">
+      <h2>Closures</h2>
+      <pre style="font-size:18px"><span class="k">package</span> main
+
+<span class="k">import</span> <span class="s">"fmt"</span>
+
+<span class="c">// intSeq returns a function that returns a sequence of integers</span>
+<span class="k">func</span> intSeq() <span class="k">func</span>() <span class="k">int</span> {
+    i := <span class="n">0</span>
+    <span class="k">return</span> <span class="k">func</span>() <span class="k">int</span> {
+        i += <span class="n">1</span>
+        <span class="k">return</span> i
+    }
+}
+
+<span class="k">func</span> main() {
+    nextInt := intSeq()
+    fmt.Println(nextInt())
+    fmt.Println(nextInt())
+    fmt.Println(nextInt())
+}</pre>
+    </section>
+    <section class="slide figura">
+      <h2>OOP</h2>
+      <p>This topic is very extensive. So I choose only a few topics.</p>
+      <div class="imagem"><img src="../imagens/golang-fly.webp" alt="golang fly" loading="lazy" width="320" height="229"></div>
+    </section>
+    <section class="slide figura">
+      <h2>Inheritance</h2>
+      <p>In object-oriented programming, inheritance is when an object or class is based on another object (prototypal inheritance) or class (class-based inheritance), using the same implementation (inheriting from an object or class) or specifying a new implementation to maintain the same behavior</p>
+      <div class="imagem"><img src="../imagens/inheritance.webp" alt="inheritance" loading="lazy" width="426" height="372"></div>
+    </section>
+    <section class="slide">
+      <h2>Inheritance</h2>
+      <pre><span class="c">#!/usr/bin/python3</span>
+
+
+<span class="k">class</span> Explorer:
+
+    <span class="k">def</span> search(self):
+        print(<span class="s">'</span><span class="s">Searching...</span><span class="s">'</span>)
+
+
+<span class="k">class</span> DeepExplorer(Explorer):
+
+    <span class="k">def</span> search(self):
+        print(<span class="s">'</span><span class="s">Go deep</span><span class="s">'</span>)
+        super().search()
+
+dexp = DeepExplorer()
+dexp.search()</pre>
+    </section>
+    <section class="slide">
+      <h2>Inheritance</h2>
+      <pre style="font-size:14px"><span class="k">package</span> main
+
+<span class="c">// Composition over inheritance</span>
+<span class="k">import</span> <span class="s">"fmt"</span>
+
+<span class="k">type</span> Explorer <span class="k">struct</span>{}
+
+<span class="k">func</span> (exp Explorer) Search() {
+    fmt.Println(<span class="s">"Searching..."</span>)
+}
+
+<span class="k">type</span> DeepExplorer <span class="k">struct</span> {
+    Explorer
+}
+
+<span class="k">func</span> (dexp DeepExplorer) Search() {
+    fmt.Println(<span class="s">"Go deep"</span>)
+    dexp.Explorer.Search()
+}
+
+<span class="k">func</span> main() {
+    dexp := DeepExplorer{}
+    dexp.Search()
+}</pre>
+    </section>
+    <section class="slide figura">
+      <h2>Interfaces</h2>
+      <p>In object-oriented languages, the term interface is often used to define an abstract type that contains no data or code, but defines behaviors as method signatures.</p>
+      <div class="imagem"><img src="../imagens/interfaces.svg" alt="interfaces" loading="lazy"></div>
+    </section>
+    <section class="slide">
+      <h2>Interfaces</h2>
+      <pre><span class="c">#!/usr/bin/python3</span>
+<span class="k">from</span> abc <span class="k">import</span> ABCMeta, abstractmethod
+<span class="c"># Attention: Bad python code, don't do it at home</span>
+
+
+<span class="k">class</span> FileLikeObject(metaclass=ABCMeta):
+
+    @abstractmethod
+    <span class="k">def</span> read(self):
+        <span class="k">raise</span> NotImplementedError()
+
+    @abstractmethod
+    <span class="k">def</span> write(self):
+        <span class="k">raise</span> NotImplementedError()</pre>
+    </section>
+    <section class="slide">
+      <h2>Interfaces</h2>
+      <pre style="font-size:16px"><span class="k">class</span> MyFile(FileLikeObject):
+
+    <span class="k">def</span> __init__(self, content):
+        self.content = content
+
+    <span class="c"># intentional different signature</span>
+    <span class="k">def</span> read(self, int=<span class="k">None</span>):
+        <span class="k">if</span> int:
+            <span class="k">return</span> self.content[:int]
+        <span class="k">return</span> self.content
+
+    <span class="k">def</span> write(self):
+        <span class="k">pass</span>
+
+
+<span class="k">def</span> read_all_content(file_like_object):
+    <span class="k">return</span> file_like_object.read()
+
+file_like = FileLikeObject()
+content = read_all_content(MyFile(<span class="s">'</span><span class="s">another content</span><span class="s">'</span>))
+print(content)</pre>
+    </section>
+    <section class="slide">
+      <h2>Interfaces</h2>
+      <pre style="font-size:18px"><span class="k">package</span> main
+
+<span class="k">import</span> (
+    <span class="s">"fmt"</span>
+    <span class="s">"io/ioutil"</span>
+    <span class="s">"log"</span>
+    <span class="s">"strings"</span>
+)
+
+<span class="k">func</span> main() {
+    r := strings.NewReader(<span class="s">"Some content"</span>)
+    b, err := ioutil.ReadAll(r)
+    <span class="k">if</span> err != <span class="k">nil</span> {
+        log.Fatal(err)
+    }
+
+    fmt.Printf(<span class="s">"%s"</span>, b)
+
+}</pre>
+    </section>
+    <section class="slide figura">
+      <h2>Generators</h2>
+      <p>A generator is simply a function which returns an object on which you can call next, such that for every call it returns some value, until it raises a StopIteration exception, signaling that all values have been generated. Such an object is called an iterator.</p>
+      <div class="imagem"><img src="../imagens/generators.svg" alt="generators" loading="lazy"></div>
+    </section>
+    <section class="slide">
+      <h2>Generators</h2>
+      <pre><span class="c">#!/usr/bin/python3</span>
+
+
+<span class="k">def</span> fib(n):
+    a, b = <span class="n">0</span>, <span class="n">1</span>
+    <span class="k">for</span> i in range(n):
+        a, b = b, a + b
+        <span class="k">yield</span> a
+
+sequence = fib(<span class="n">10</span>)
+print(next(sequence))
+print(next(sequence))
+print(next(sequence))
+print(<span class="n">80</span> * <span class="s">'</span><span class="s">-</span><span class="s">'</span>)
+<span class="k">for</span> number in fib(<span class="n">10</span>):
+    print(number)</pre>
+    </section>
+    <section class="slide">
+      <h2>Generators</h2>
+      <pre style="font-size:16px"><span class="k">package</span> main
+
+<span class="k">import</span> <span class="s">"fmt"</span>
+
+<span class="k">func</span> fib(n <span class="k">int</span>) <span class="k">chan</span> <span class="k">int</span> {
+    c := make(<span class="k">chan</span> <span class="k">int</span>)
+    <span class="k">go</span> <span class="k">func</span>() {
+        a, b := <span class="n">0</span>, <span class="n">1</span>
+        <span class="k">for</span> i := <span class="n">0</span>; i &lt; n; i++ {
+            a, b = b, a+b
+            c &lt;- a
+        }
+        close(c)
+    }()
+    <span class="k">return</span> c
+}
+
+<span class="k">func</span> main() {
+    <span class="k">for</span> x := <span class="k">range</span> fib(<span class="n">10</span>) {
+        fmt.Println(x)
+    }
+}</pre>
+    </section>
+    <section class="slide figura">
+      <h2>Concurrency</h2>
+      <p>Concurrency is the composition of independently executing computations.</p>
+      <p>Concurrency is not parallelism!</p>
+      <div class="imagem"><img src="../imagens/concurrency.webp" alt="concurrency" loading="lazy" width="800" height="267"></div>
+    </section>
+    <section class="slide">
+      <h2>Concurrency</h2>
+      <pre style="font-size:15px"><span class="c">#!/usr/bin/python3</span>
+
+<span class="k">import</span> asyncio
+<span class="k">import</span> aiohttp
+
+<span class="k">async</span> <span class="k">def</span> ping(url):
+    resp = <span class="k">await</span> aiohttp.request(<span class="s">'</span><span class="s">GET</span><span class="s">'</span>, url)
+    print(url, <span class="s">'</span><span class="s">-&gt;</span><span class="s">'</span>, resp.status)
+    resp.close()
+
+urls = [
+    <span class="s">"</span><span class="s">https://httpbin.org/delay/2</span><span class="s">"</span>,
+    <span class="s">"</span><span class="s">https://nuveo.com.br</span><span class="s">"</span>,
+    <span class="s">"</span><span class="s">https://google.com</span><span class="s">"</span>,
+    <span class="s">"</span><span class="s">https://httpbin.org/status/200</span><span class="s">"</span>,
+    <span class="s">"</span><span class="s">https://httpbin.org/status/201</span><span class="s">"</span>,
+]
+
+loop = asyncio.get_event_loop()
+todo = [ping(url) <span class="k">for</span> url in urls]
+wait_coro = asyncio.wait(todo)
+res, _ = loop.run_until_complete(wait_coro)
+loop.close()</pre>
+    </section>
+    <section class="slide">
+      <h2>Concurrency</h2>
+      <pre style="font-size:18px"><span class="k">package</span> main
+
+<span class="k">import</span> (
+    <span class="s">"fmt"</span>
+    <span class="s">"log"</span>
+    <span class="s">"net/http"</span>
+    <span class="s">"sync"</span>
+)
+
+<span class="k">func</span> main() {
+    <span class="k">var</span> wg sync.WaitGroup
+    urls := []<span class="k">string</span>{
+        <span class="s">"https://httpbin.org/delay/2"</span>,
+        <span class="s">"https://nuveo.com.br"</span>,
+        <span class="s">"https://google.com"</span>,
+        <span class="s">"https://httpbin.org/status/200"</span>,
+        <span class="s">"https://httpbin.org/status/201"</span>,
+    }
+    <span class="c">// ...</span></pre>
+    </section>
+    <section class="slide">
+      <h2>Concurrency</h2>
+      <pre>    <span class="c">// ...</span>
+    <span class="k">for</span> _, url := <span class="k">range</span> urls {
+        wg.Add(<span class="n">1</span>)
+<mark>        <span class="k">go</span> <span class="k">func</span>(url <span class="k">string</span>) {</mark>
+<mark>            <span class="k">defer</span> wg.Done()</mark>
+<mark>            res, err := http.Get(url)</mark>
+<mark>            <span class="k">if</span> err != <span class="k">nil</span> {</mark>
+<mark>                log.Fatal(err)</mark>
+<mark>            }</mark>
+<mark>            fmt.Println(url, <span class="s">"-&gt;"</span>, res.StatusCode)</mark>
+
+<mark>        }(url)</mark>
+    }
+    wg.Wait()
+}</pre>
+    </section>
+    <section class="slide">
+      <h2>Missing features</h2>
+      <ul>
+        <li>list comprehensions</li>
+      </ul>
+      <pre>[item <span class="k">for</span> item in items]</pre>
+      <ul>
+        <li>in operator</li>
+      </ul>
+      <pre>element in integer_slice</pre>
+      <ul>
+        <li>python data model</li>
+      </ul>
+      <pre>sum(*items)</pre>
+    </section>
+    <section class="slide figura">
+      <h2>Any Questions?</h2>
+      <div class="imagem"><img src="../imagens/questions.svg" alt="questions" loading="lazy"></div>
+    </section>
+  </main>
+  <nav lang="pt-br" aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>

@@ -4,7 +4,45 @@ description = "Slides das minhas palestras."
 slug = "palestras"
 +++
 
-- [Django além do MTV: quando (não) complicar a arquitetura](/palestras/django-alem-do-mtv/)
+## 2026
+
+- [Django além do MTV: quando (não) complicar a arquitetura](/palestras/django-alem-do-mtv/): aniversário do GruPy-SP e Django Day SP, novembro de 2026.
+
+## 2023
+
+- [Como contribuir com projetos Open Source: um guia prático](/palestras/contribuindo-com-open-source-2023/)
+
+## 2022
+
+- [Como contribuir com projetos Open Source: um guia prático](/palestras/contribuindo-com-open-source-2022/)
+
+## 2021
+
+- [Introdução ao Go: mão na massa](/palestras/go-mao-na-massa/)
+- [Poop: programação orientada a objetos com Python](/palestras/poop/): canal do Regis do Python, fevereiro de 2021.
+
+## 2020
+
+- [Open Source e você, tudo a ver](/palestras/open-source-e-voce/): DevDay, dezembro de 2020.
+
+## 2019
+
+- [Despedida Nuveo: um compilado de informações importantes](/palestras/despedida-nuveo/)
+
+## 2018
+
+- [Postgres + REST = pREST](/palestras/intro-prest/) (em inglês, com Igor Leroy): 10º Go talks, GO Belo Horizonte, maio de 2018.
+- [Python Moderno: recursos que farão você mudar hoje](/palestras/python-moderno/)
+- [Padrões de projeto: uma releitura com olhos de gopher](/palestras/padroes-de-projeto/): 8º Go talks, GO Belo Horizonte, março de 2018.
+
+## 2017
+
+- [from python import gopher](/palestras/from-python-import-gopher/) (em inglês): Meetup Python MG e Encontro Ruby MG, março de 2017.
+
+## 2016
+
+- [Introdução ao Go: primeiros passos](/palestras/introducao-ao-go-2016/)
+- [From Python to Go](/palestras/do-python-ao-go/) (em inglês): 1º Go talks BH, GO Belo Horizonte, dezembro de 2016.
 
 ## 2015
 
