@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Um Python 3 para a todos governar - Python Brasil</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body>
+  <main class="palco">
+    <section class="slide">
+      <img class="fundo" src="../imagens/logo-grupython-2.webp" alt="logo grupython" loading="lazy">
+    </section>
+    <section class="slide secao capa">
+      <h1>Um Python 3 para a todos governar</h1>
+      <h2>Ash python durbatulûk,  ash python gimbatul</h2>
+      <p>Cássio Botaro<br>Web Developer<br>Licesa<br>Python Brasil, 06/11/2014</p>
+    </section>
+    <section class="slide figura">
+      <h2>Quem sou eu?</h2>
+      <div class="imagem"><img alt="me" height="473" loading="lazy" src="../imagens/me.webp" width="825"/></div>
+    </section>
+    <section class="slide figura">
+      <h2>Evangelista Python e Web2py</h2>
+      <div class="imagem"><img alt="pastor metralhadora" height="606" loading="lazy" src="../imagens/pastor-metralhadora-2.webp" width="543"/></div>
+      <p class="fonte">Fonte: http://www.mundocanibal.com.br/</p>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/love-python.webp" alt="love-python" loading="lazy">
+      <h2 class="vermelho">Apyxonado</h2>
+    </section>
+    <section class="slide secao">
+      <h2>Python 3</h2>
+      <h3>Uma breve contextualização</h3>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/historia-2.webp" alt="historia" loading="lazy">
+      <h2 class="branco">Um pouco de história</h2>
+    </section>
+    <section class="slide">
+      <div style="zoom:0.9">
+      <h2>História do python 3</h2>
+      <ul>
+      <li>Foi lançada em 2008</li>
+      <li>Não compatível com Python 2</li>
+      <li>Mais baterias incluídas (asyncio, ensurepip, enum, statistics)</li>
+      <li>Correção de nomeclaturas
+      <ul>
+      <li>Módulos em letras minúsculas</li>
+      </ul>
+      </li>
+      <li>Outras mudanças:
+      <ul>
+      <li>print agora é uma função</li>
+      <li>visões e iteradores ao invés de listas</li>
+      <li>long e int unificados</li>
+      <li>Comparações de ordenação com tipificação forte</li>
+      <li>bytes e strings separados</li>
+      </ul>
+      </li>
+      <li>60% das bibliotecas principais já portadas</li>
+      <li>Django, Flask, nltk, scikit-learn, numpy, scipy, etc.</li>
+      </ul>
+      </div>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/code2.webp" alt="code2" loading="lazy">
+      <h2 class="branco">Um pouco de código</h2>
+    </section>
+    <section class="slide">
+      <h2>Desempacotamento</h2>
+      <h3>head, tail and rest</h3>
+      <pre>head, *rest, tail = range(<span class="n">10</span>)
+print(head)
+<span class="c"># retorna 0</span>
+print(tail)
+<span class="c"># retorna 9</span>
+print(rest)
+<span class="c"># retorna [1, 2, 3, 4, 5, 6, 7, 8]</span>
+*rest, tail = range(<span class="n">5</span>)
+print(rest)
+<span class="c"># retorna [0, 1, 2, 3]</span>
+print(tail)
+<span class="c"># retorna 4</span></pre>
+    </section>
+    <section class="slide">
+      <h2>Argumentos por palavra chave somente</h2>
+      <h3>Roleta russa com parâmetros</h3>
+      <pre><span class="k">def</span> operacao(parameter1, parameter2, *args, kill=<span class="k">False</span>):
+    <span class="c">#args pode conter booleanos</span>
+    <span class="k">if</span> kill:
+        shutil.rmtree(<span class="s">'</span><span class="s">/</span><span class="s">'</span>)
+    <span class="k">else</span>:
+        <span class="c"># realiza operacao</span>
+        ...
+
+operacao(<span class="n">1</span>, <span class="n">2</span>)
+<span class="c"># operacao é realizado, sem args e com kill com valor False</span>
+operacao(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>)
+<span class="c"># Não corre risco do 3 ser colocado como kill</span>
+operacao(<span class="n">1</span>, <span class="n">2</span>, kill=<span class="k">True</span>)
+<span class="c"># kill só será modificado quando explicitamente modificado</span></pre>
+    </section>
+    <section class="slide">
+      <h2>Iteradores em todo lugar!</h2>
+      <h3>Sem mais Xtudo ou iterlista</h3>
+      <pre>print(range(<span class="n">10</span>))
+<span class="c"># retorna range(0, 10)</span>
+<span class="c"># não é mais uma lista</span>
+<span class="c"># se comporta como xrange do python 2</span>
+<span class="k">for</span> numero in range(<span class="n">10</span>):
+    print(numero, endp=<span class="s">"</span> <span class="s">"</span>)
+<span class="c"># 0 1 2 3 4 5 6 7 8 9</span>
+dic = {<span class="s">"</span><span class="s">chaveA</span><span class="s">"</span>: <span class="n">1</span>, <span class="s">"</span><span class="s">chaveB</span><span class="s">"</span>: <span class="n">2</span>, <span class="s">"</span><span class="s">chaveC</span><span class="s">"</span>: <span class="n">3</span>}
+dic.keys()
+<span class="c"># retorna dict_keys(['chaveB', 'chaveC', 'chaveA'])</span>
+<span class="c"># visão com os valores das chaves do dicionário</span>
+<span class="k">for</span> (chave, valor) in dic.items():
+    print(chave, valor)
+<span class="c"># chaveB 2</span>
+<span class="c"># chaveC 3</span>
+<span class="c"># chaveA 1</span></pre>
+    </section>
+    <section class="slide">
+      <h2>Comparações</h2>
+      <h3>Tipificação em comparadores</h3>
+      <pre><span class="c"># No Python 2</span>
+<span class="s">'</span><span class="s">abc</span><span class="s">'</span> &gt; <span class="n">1</span>
+<span class="c"># True</span>
+<span class="k">None</span> &lt; <span class="n">0</span>
+<span class="c"># True</span>
+
+<span class="c"># No Python 3</span>
+<span class="s">'</span><span class="s">abc</span><span class="s">'</span> &gt; <span class="n">1</span>
+<span class="c"># TypeError: unorderable types: str() &gt; int()</span>
+<span class="k">None</span> &lt; <span class="n">0</span>
+<span class="c"># TypeError: unorderable types: NoneType() &lt; int()</span></pre>
+    </section>
+    <section class="slide menor">
+      <h2>Nome de variáveis unicode</h2>
+      <h3>Português com acento</h3>
+      <pre><span class="k">def</span> Σ(lim_inf, lim_sup, funcao):
+    <span class="s">'''Um somatório é um operador matemático que nos permite
+representar facilmente somas de um grande número de termos,
+até infinitos.
+É representado com a letra grega sigma ( \Sigma ).
+Uma variável i chamada índice do somatório recebe como valor inicial o
+limite inferior(lim_inf).A
+Esta variável percorre os valores inteiros até alcançar o limite
+superior(lim_sup).
+A cada iteração uma função(funcao) é executada sobre o índice do
+somatório.
+A função de entrada (funcao) deve receber um valor de entrada e retornar
+um valor de saída.
+
+Σ(1,5,lambda x:x) = 1 + 2 + 3 + 4 + 5 = 15
+
+&gt;&gt;&gt; Σ(1,5,lambda x:x)
+15
+    '''</span>
+    <span class="k">return</span> sum([funcao(i) <span class="k">for</span> i in range(lim_inf, lim_sup + <span class="n">1</span>)])
+π = math.pi</pre>
+    </section>
+    <section class="slide secao">
+      <h2>Baterias incluídas</h2>
+      <h3>Lá e de volta outra vez</h3>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/bilbo.webp" alt="bilbo" loading="lazy">
+      <h2 class="branco">Vamos a uma longa jornada</h2>
+    </section>
+    <section class="slide">
+      <h2>Módulo executável</h2>
+      <h3>Canivete suiço dos programadores</h3>
+      <pre><span class="c"># criação de um ambiente virtual
+</span>python -m venv /path/to/&lt;my_venv&gt;
+<span class="c"># ubuntu apresenta problemas, nele utilize
+</span>python -m venv --without-pip /path/to/&lt;my_venv&gt;
+<span class="c"># ativação deste ambiente
+</span>source /path/to/&lt;my_venv&gt;/bin/activate
+
+<span class="c"># PYTHONPATH
+</span>python -m site
+
+<span class="c"># Servidor http python
+</span>python -m http.server [port]</pre>
+    </section>
+    <section class="slide">
+      <h3>...</h3>
+      <pre><span class="c"># Documentação
+</span>python -m pydoc
+<span class="c"># b para abrir documentação no browser
+</span>python -m pydoc -b
+<span class="c"># ou especifique o módulo
+</span>python -m pydoc math.sin
+
+<span class="c"># debug estilo gdb
+</span>python -m pdb &lt;nomedoprograma.py&gt;
+
+<span class="c"># profiler
+</span>python -m profile &lt;nomedoprograma.py&gt;</pre>
+    </section>
+    <section class="slide">
+      <h3>.</h3>
+      <pre><span class="c">#exibe um calendario
+</span>python -m calendar
+
+<span class="c"># recebe entrada json e imprime
+</span>python -m json.tool
+
+<span class="c"># codifica e decodifica um texto em base64
+</span>echo <span class="s">'Hello World'</span> | python -m base64 -e
+echo <span class="s">'SGVsbG8gV29ybGQK'</span> | python -m base64 -d</pre>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/bilbo-end.webp" alt="bilbo-end" loading="lazy">
+      <h2 class="branco">Termina a nossa jornada</h2>
+    </section>
+    <section class="slide secao">
+      <q>Seu lar ficou para trás agora. O mundo está à sua frente.</q>
+      <div class="autor">
+      Gandalf<br/>
+      O Cinzento
+      </div>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/precious.webp" alt="precious" loading="lazy">
+      <h2 class="branco">Dúvidas?!?!</h2>
+    </section>
+    <section class="slide secao fim">
+      <h2>&lt;Obrigado!&gt;</h2>
+      <p>Vamos trocar um dedo de prosa!</p>
+      <p>g+: <a href="https://plus.google.com/u/0/+CassioBotaro">plus.google.com/u/0/+CassioBotaro</a><br>
+      twitter: <a href="https://twitter.com/cassiobotaro">@cassiobotaro</a><br>
+      www: <a href="http://cassiobotaro.github.io">cassiobotaro.github.io</a><br>
+      github: <a href="http://github.com/cassiobotaro">github.com/cassiobotaro</a></p>
+    </section>
+  </main>
+  <nav aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>

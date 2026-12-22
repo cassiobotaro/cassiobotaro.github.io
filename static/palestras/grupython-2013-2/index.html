@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grupython 2013/2</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body class="quadrado">
+  <main class="palco">
+    <section class="slide">
+      <img class="fundo" src="../imagens/logo-grupython.webp" alt="logo grupython" loading="lazy">
+    </section>
+    <section class="slide solo">
+      <h1>
+      Grupython UFLA
+      <br/>
+      2013/2
+      </h1>
+      <p>
+      Cássio Botaro "Skin"
+      <br/>
+      15 de Outubro de 2013
+      </p>
+    </section>
+    <section class="slide">
+      <h3>
+      Quem sou eu?
+      </h3>
+      <div class="centro">
+      <img alt="foto" loading="lazy" src="../imagens/foto.webp" style="height:200px"/>
+      </div>
+      <ul>
+      <a href="https://www.facebook.com/grupython.ufla?fref=ts"><img alt="gp" loading="lazy" src="../imagens/gp.webp" style="width:150px;height:150px;object-fit:contain"/></a>
+      <img alt="ifmg" loading="lazy" src="../imagens/ifmg.webp" style="width:150px;height:150px;object-fit:contain"/>
+      <a href="http://python-mg.github.com/"><img alt="pymg" loading="lazy" src="../imagens/pymg.webp" style="width:150px;height:150px;object-fit:contain"/></a>
+      <img alt="oss" loading="lazy" src="../imagens/oss.webp" style="width:150px;height:150px;object-fit:contain"/>
+      <img alt="linux" loading="lazy" src="../imagens/linux.webp" style="width:150px;height:150px;object-fit:contain"/>
+      </ul>
+    </section>
+    <section class="slide figura">
+      <h3>
+      Bem vindos! Sabem Programar?
+      </h3><div class="imagem"><img alt="hacker2" loading="lazy" src="../imagens/hacker2.webp"/></div>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/historia.webp" alt="historia" loading="lazy">
+      <h3 class="faixa">
+      Um pouco de história...
+      </h3>
+    </section>
+    <section class="slide">
+      <img alt="Guido van Rossum" height="274" loading="lazy" src="../imagens/guido-van-rossum.webp" style="float:right;margin:0 0 20px 20px" width="210"/>
+      <ul>
+      <li>Criada por Guido van Rossum</li>
+      <li>Surgiu em 1990</li>
+      <li>Baseado em Algol 68, C, Modula-3, ABC e outras.</li>
+      <li>Nome baseado na série Monty Python's Flying Circus</li>
+      <li>BDFL trabalha para Dropbox</li>
+      <li>Licença compatível com software livre</li>
+      <li>Ainda em produção</li>
+      </ul>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/why.webp" alt="why" loading="lazy">
+      <h3 class="faixa">
+      Por que python?
+      </h3>
+    </section>
+    <section class="slide figura">
+      <h4>Produtividade em menor tempo</h4><div class="imagem"><img alt="jack" height="462" loading="lazy" src="../imagens/jack.webp" width="600"/></div>
+    </section>
+    <section class="slide">
+      <h4>Estrutura de dados de alto nível</h4>
+      <pre><span class="c"># números complexos</span>
+complexo = <span class="n">3</span> + <span class="n">4</span>j
+
+<span class="c"># conjunto heterogêneo de dados</span>
+lista = [<span class="s">"</span><span class="s">string</span><span class="s">"</span>, <span class="n">4</span>, <span class="n">3.2</span>, [<span class="n">1</span>,<span class="n">2</span>], {<span class="s">"</span><span class="s">chave</span><span class="s">"</span>:<span class="s">"</span><span class="s">valor</span><span class="s">"</span>}]
+
+<span class="c"># 2 em decimal</span>
+binario = <span class="n">0b10</span>
+
+<span class="c"># 16 em decimal</span>
+hex = <span class="n">0x10</span>
+
+<span class="c"># Verdadeiro ou falso</span>
+booleano = <span class="k">True</span></pre>
+    </section>
+    <section class="slide">
+      <h4>Tipagem dinamica(mas forte)</h4>
+      <pre>[] + {}
+
+{} + [] <span class="c"># WAT?</span>
+
+<span class="n">1</span> + {} <span class="c"># WAT?</span>
+
+<span class="n">1</span> + <span class="s">'</span><span class="s">string</span><span class="s">'</span> <span class="c"># WAT?</span>
+
+{} + {} <span class="c"># WAT???</span>
+
+[] + [] <span class="c"># a string?! WAT?</span>
+
+<span class="n">3</span> * <span class="s">'</span><span class="s">Nan</span><span class="s">'</span> + <span class="s">'</span><span class="s">Batman!</span><span class="s">'</span> <span class="c"># única exceção</span></pre>
+    </section>
+    <section class="slide">
+      <div style="zoom:0.85">
+      <h5>Organizado,sem chateação de ponto e virgula e legível.</h5>
+      <pre><span class="c"># coding:utf-8</span>
+<span class="k">import</span> time
+<span class="k">import</span> tkinter
+<span class="s">'''Código baseado em uma palestra Ministrada por Luciano Ramalho.'''</span>
+app = tkinter.Tk()
+app.title(<span class="s">"</span><span class="s">Meu primeiro relógio</span><span class="s">"</span>)
+hora = tkinter.StringVar()
+hora.set(<span class="s">'</span><span class="s">00:00:00</span><span class="s">'</span>)
+rel = tkinter.Label(app, font=<span class="s">'</span><span class="s">Helvetica 120</span><span class="s">'</span>, textvariable=hora)
+rel.pack()
+
+<span class="k">def</span> tic_tac():
+    <span class="s">'''Atualiza a hora com hora atual do sistema'''</span>
+    hora_atual = time.strftime(<span class="s">'</span><span class="s">%</span><span class="s">H:</span><span class="s">%</span><span class="s">M:</span><span class="s">%</span><span class="s">S</span><span class="s">'</span>)
+    <span class="k">if</span> hora_atual != hora.get():
+        hora.set(hora_atual)
+    rel.after(<span class="n">100</span>, tic_tac)
+
+tic_tac()
+app.mainloop()</pre>
+      </div>
+    </section>
+    <section class="slide figura">
+      <h3>
+      Comunidade
+      </h3><div class="imagem"><img alt="comunidade" loading="lazy" src="../imagens/comunidade-2.webp"/></div>
+    </section>
+    <section class="slide figura">
+      <h3>
+      Comunidade feliz
+      </h3><div class="imagem"><img alt="comunidade feliz" loading="lazy" src="../imagens/comunidade-feliz.webp"/></div>
+    </section>
+    <section class="slide">
+      <h4>Roda no windows, no MAC e no Linux</h4>
+      <img alt="windows" loading="lazy" src="../imagens/windows.webp" style="width:250px;height:250px;object-fit:contain"/>
+      <img alt="linux" loading="lazy" src="../imagens/linux.webp" style="width:250px;height:250px;object-fit:contain"/>
+      <img alt="apple" loading="lazy" src="../imagens/apple.webp" style="width:250px;height:250px;object-fit:contain"/>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/silly.webp" alt="silly" loading="lazy">
+      <h3 class="faixa">
+      O que falam do python?
+      </h3>
+    </section>
+    <section class="slide">
+      <img alt="Eckel" height="254" loading="lazy" src="../imagens/eckel.webp" style="float:right;margin:0 0 20px 20px" width="254"/>
+      <q style="font-size:30px">A vida é melhor sem chaves.</q>
+      <q style="font-size:30px">Python me ajuda a focar nos meus conceitos em vez de brigar com a linguagem.</q>
+      <br/>
+      <p> - Bruce Eckel - autor do Thinking in C++ e Thinking in Java</p>
+    </section>
+    <section class="slide">
+      <img alt="Norvig" height="234" loading="lazy" src="../imagens/norvig.webp" style="float:right;margin:0 0 20px 20px" width="234"/>
+      <q style="font-size:26px">Python tem sido uma parte importante do Google
+      desde o início, e pernanece assim conforme o sistema cresce e evolui. Hoje dezenas de engenheiros do Google utilizam Python, e estamos procurando por mais pessoas com conhecimento nesta linguagem.</q>
+      <p style="font-size:28px">Peter Norvig - Diretor de Qualidade de busca do Google Inc.</p>
+    </section>
+    <section class="slide">
+      <img alt="Eric" height="191" loading="lazy" src="../imagens/eric.webp" style="float:right;margin:0 0 20px 20px" width="254"/>
+      <q style="font-size:34px">Python é entre todas as linguagens que eu aprendi a que menos interfere entre mim e o problema, é a mais efetiva para traduzir pensamento em ações.</q>
+      <p>Eric Raymond - Hacker</p>
+    </section>
+    <section class="slide">
+      <img alt="Alex" height="310" loading="lazy" src="../imagens/alex.webp" style="float:right;margin:0 0 20px 20px" width="254"/>
+      <q style="font-size:30px">[...]Nossa filosofia aqui é "Python sempre que pudermos, C++ se necessário."</q>
+      <p>Alex Martelli - Desenvolvedor Python</p>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/talk-about.webp" alt="talk about" loading="lazy">
+      <h3 class="faixa">
+      Mas e no mundo real?
+      </h3>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/arduino.webp" alt="arduino" loading="lazy">
+      <h3 class="faixa">
+      Automação Residencial e robótica
+      </h3>
+    </section>
+    <section class="slide">
+      <div style="zoom:0.74">
+      <pre><span class="c">#! /usr/bin/env python</span>
+<span class="k">import</span> serial
+porta = <span class="s">'</span><span class="s">/dev/ttyUSB0</span><span class="s">'</span>
+baud_rate = <span class="n">9600</span>
+obj_porta = serial.Serial(porta, baud_rate)
+<span class="k">def</span> escrever_porta():
+   <span class="k">try</span>:
+       valor = (raw_input(<span class="s">"</span><span class="s">Digite 1 para ligar o led.</span><span class="s">\
+</span>       <span class="s">\n</span><span class="s">Digite 2 para desligar o led.</span><span class="s">\n</span><span class="s">"</span>))
+       obj_porta.write(valor)
+       ler_porta()
+       obj_porta.close()
+   <span class="k">except</span> serial.SerialException:
+       print<span class="s">"</span><span class="s">ERRO: Verifique se ha algum dispositivo conectado na porta!</span><span class="s">"</span>
+<span class="k">def</span> ler_porta():
+   <span class="k">try</span>:
+       valor = obj_porta.readline()
+       print<span class="s">"</span><span class="s">Arduino disse: </span><span class="s">"</span>,valor
+       obj_porta.close()
+   <span class="k">except</span> serial.SerialException:
+       print<span class="s">"</span><span class="s">ERRO: Verifique se ha algum dispositivo conectado na porta!</span><span class="s">"</span>
+
+escrever_porta()</pre>
+      </div>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/battlefield.webp" alt="battlefield" loading="lazy">
+      <h3 class="faixa">
+      Games
+      </h3>
+    </section>
+    <section class="slide">
+      <div style="zoom:0.92">
+      <ul>
+      <li>Metin 2</li>
+      <li>Battlefield 2 ( em algumas partes ) </li>
+      <li>Battlefield Heroes ( scripts python )</li>
+      <li>Frets on Fire</li>
+      <li>Civilization IV</li>
+      <li>EVE Online</li>
+      </ul>
+      <img alt="metin2" loading="lazy" src="../imagens/metin2.webp" style="width:680px;height:350px;object-fit:contain"/>
+      </div>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/cartola.webp" alt="cartola" loading="lazy">
+      <h3 class="faixa">
+      Aplicações Web
+      </h3>
+    </section>
+    <section class="slide">
+      <h4>Hello World Bottle</h4>
+      <pre><span class="c">#! /usr/bin/env python</span>
+<span class="k">from</span> bottle <span class="k">import</span> route, run, template
+
+@route(<span class="s">'</span><span class="s">/</span><span class="s">'</span>)
+<span class="k">def</span> index():
+    <span class="k">return</span> <span class="s">"</span><span class="s">Hello World Bottle</span><span class="s">"</span>
+
+@route(<span class="s">'</span><span class="s">/hello/&lt;name&gt;</span><span class="s">'</span>)
+<span class="k">def</span> index(name=<span class="s">'</span><span class="s">World</span><span class="s">'</span>):
+    <span class="k">return</span> template(<span class="s">'</span><span class="s">&lt;b&gt;Hello </span><span class="s">{{</span><span class="s">name}}&lt;/b&gt;!</span><span class="s">'</span>, name=name)
+
+run(host=<span class="s">'</span><span class="s">localhost</span><span class="s">'</span>, port=<span class="n">8080</span>)</pre>
+    </section>
+    <section class="slide">
+      <h4>Quem utiliza?</h4>
+      <img alt="google" loading="lazy" src="../imagens/google.webp" style="width:200px;height:150px;object-fit:contain"/>
+      <img alt="nasa" loading="lazy" src="../imagens/nasa.webp" style="width:150px;height:150px;object-fit:contain"/>
+      <img alt="ilm" loading="lazy" src="../imagens/ilm.webp" style="width:200px;height:150px;object-fit:contain"/>
+      <img alt="globo" loading="lazy" src="../imagens/globo.webp" style="width:200px;height:150px;object-fit:contain"/>
+      <img alt="dropbox" loading="lazy" src="../imagens/dropbox.webp" style="width:200px;height:150px;object-fit:contain"/>
+      <img alt="pinterest" loading="lazy" src="../imagens/pinterest.webp" style="width:200px;height:150px;object-fit:contain"/>
+      <img alt="federal" loading="lazy" src="../imagens/federal.webp" style="width:200px;height:150px;object-fit:contain"/>
+      <img alt="CIA" loading="lazy" src="../imagens/cia.webp" style="width:200px;height:150px;object-fit:contain"/>
+      <img alt="FBI" loading="lazy" src="../imagens/fbi.webp" style="width:200px;height:150px;object-fit:contain"/>
+      <img alt="disney" loading="lazy" src="../imagens/disney.webp" style="width:200px;height:150px;object-fit:contain"/>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/faq.webp" alt="faq" loading="lazy">
+      <h3 class="faixa">
+      Perguntas Frequentes
+      </h3>
+    </section>
+    <section class="slide solo">
+      <h1 class="centro">Por onde começo ?!?!</h1>
+      <div class="centro"><a href="https://github.com/cassiobotaro/my_sublime">Qual IDE utilizar?</a></div>
+    </section>
+    <section class="slide">
+      <h1 class="centro">Hello World!</h1>
+      <pre><span class="k">import</span> __hello__
+
+<span class="k">import</span> antigravity</pre>
+    </section>
+    <section class="slide solo">
+      <h1>Python 2 ou 3 ?!?!</h1>
+    </section>
+    <section class="slide solo">
+      <h1 class="centro">Por Favor e Obrigado</h1>
+      <h3 class="azul centro">dir e help</h3>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/massanori.webp" alt="massanori" loading="lazy">
+      <h3 class="faixa">
+      Por onde começo?<span class="vermelho">Python For Zombies!!!</span>
+      <a href="http://pingmind.com/python-para-zumbis/">pingmind.com/python-para-zumbis</a></h3>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/problemas.webp" alt="problemas" loading="lazy">
+      <h3 class="faixa">
+      Mas não tem defeitos?
+      </h3>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/fuuu.webp" alt="fuuu" loading="lazy">
+      <h3 class="faixa vermelho">
+      Python é lento!!!
+      </h3>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/montypython.webp" alt="montypython" loading="lazy">
+      <h3 class="faixa">
+      Apenas um arranhão!
+      </h3>
+    </section>
+    <section class="slide">
+      <img alt="cuong" height="204" loading="lazy" src="../imagens/cuong.webp" style="float:right;margin:0 0 20px 20px" width="204"/>
+      <q style="font-size:28px">Python é rápido suficiente para o nosso site e nos permite produzir características de fácil manutenção em tempos recordes, com um mínimo de desenvolvedores.</q>
+      <p>Cuong Do, Arquiteto de software, Youtube.com</p>
+    </section>
+    <section class="slide" style="background:blue">
+      <p class="centro">
+      <img alt="keep calm" height="584" loading="lazy" src="../imagens/keep-calm.webp" width="500"/>
+      </p>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/brains.webp" alt="brains" loading="lazy">
+      <h3 class="faixa">
+      Bônus (opcional)
+      </h3>
+    </section>
+    <section class="slide solo">
+      <h1>Dúvidas ?!?!?</h1>
+    </section>
+    <section class="slide figura">
+      <h3>
+      Obrigado!!
+      </h3><div class="imagem"><img alt="fred mercury rage meme" loading="lazy" src="../imagens/fred-mercury-rage-meme.webp"/></div>
+    </section>
+    <section class="slide">
+      <h4>Contatos:</h4>
+      <a href="https://twitter.com/cassiobotaro"><img alt="twitter" loading="lazy" src="../imagens/twitter.webp" style="width:200px;height:200px;object-fit:contain"/></a>
+      <a href="https://plus.google.com/115526873231171443807/posts"><img alt="gplus" loading="lazy" src="../imagens/gplus.webp" style="width:200px;height:200px;object-fit:contain"/></a>
+      <a href="https://github.com/cassiobotaro"><img alt="github" loading="lazy" src="../imagens/github.webp" style="width:200px;height:200px;object-fit:contain"/></a>
+      <a href="https://www.facebook.com/cassio.botaro"><img alt="facebook" loading="lazy" src="../imagens/facebook.webp" style="width:200px;height:200px;object-fit:contain"/></a>
+      <a href="https://groups.google.com/forum/#!forum/python-mg"><img alt="pymg" loading="lazy" src="../imagens/pymg.webp" style="width:200px;height:200px;object-fit:contain"/></a>
+    </section>
+  </main>
+  <nav aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>
