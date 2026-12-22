@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introdução ao python</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body class="quadrado">
+  <main class="palco">
+    <section class="slide">
+      <img class="fundo" src="../imagens/logo-grupython.webp" alt="logo grupython" loading="lazy">
+    </section>
+    <section class="slide solo">
+      <h1>
+      Introdução ao <strike>Pytohn</strike> Python
+      </h1>
+      <p>
+      Cássio Oliveira Botaro
+      <br/>
+      25 de Janeiro de 2014
+      </p>
+    </section>
+    <section class="slide">
+      <h3>
+      Quem sou eu?
+      </h3>
+      <div class="centro">
+      <img alt="foto" loading="lazy" src="../imagens/foto.webp" style="height:200px"/>
+      </div>
+      <ul>
+      <a href="https://www.facebook.com/grupython.ufla?fref=ts"><img alt="gp" loading="lazy" src="../imagens/gp.webp" style="width:150px;height:150px;object-fit:contain"/></a>
+      <img alt="ifmg" loading="lazy" src="../imagens/ifmg.webp" style="width:150px;height:150px;object-fit:contain"/>
+      <a href="http://python-mg.github.com/"><img alt="pymg" loading="lazy" src="../imagens/pymg.webp" style="width:150px;height:150px;object-fit:contain"/></a>
+      <img alt="oss" loading="lazy" src="../imagens/oss.webp" style="width:150px;height:150px;object-fit:contain"/>
+      <img alt="linux" loading="lazy" src="../imagens/linux.webp" style="width:150px;height:150px;object-fit:contain"/>
+      </ul>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/pastor-metralhadora.webp" alt="pastor metralhadora" loading="lazy">
+      <h3 class="faixa">
+      Evangelista Python
+      </h3>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/faq.webp" alt="faq" loading="lazy">
+      <h3 class="faixa">
+      Perguntas Frequentes
+      </h3>
+    </section>
+    <section class="slide solo">
+      <h1 class="centro">Por onde começo ?!?!</h1>
+      <div class="centro"><a href="https://github.com/cassiobotaro/my_sublime">Qual IDE utilizar?</a></div>
+    </section>
+    <section class="slide">
+      <h1 class="centro">Hello World!</h1>
+      <pre><span class="k">import</span> __hello__
+
+<span class="k">import</span> antigravity</pre>
+    </section>
+    <section class="slide solo">
+      <h1>Python 2 ou 3 ?!?!</h1>
+    </section>
+    <section class="slide solo">
+      <h1 class="centro">Por Favor e Obrigado</h1>
+      <h3 class="azul centro">dir e help</h3>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/massanori.webp" alt="massanori" loading="lazy">
+      <h3 class="faixa">
+      Por onde começo?<span class="vermelho">Python For Zombies!!!</span>
+      <a href="http://pingmind.com/python-para-zumbis/">pingmind.com/python-para-zumbis</a></h3>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/why.webp" alt="why" loading="lazy">
+      <h3 class="faixa">
+      Por que python?
+      </h3>
+    </section>
+    <section class="slide figura">
+      <h4>Produtividade em menor tempo</h4><div class="imagem"><img alt="jack" height="462" loading="lazy" src="../imagens/jack.webp" width="600"/></div>
+    </section>
+    <section class="slide">
+      <h3>Por que sou apyxonado &lt;3 </h3>
+      <ul>
+      <li>Sintaxe simples</li>
+      <li>Identação define blocos de código</li>
+      <li>Baterias incluídas</li>
+      <li>Nada de ;</li>
+      <li>Escreve pouco, faz muito</li>
+      <li>Utilizada em várias áreas</li>
+      <li>Python é software livre</li>
+      <li>Tipos básicos poderosos e simples de usar</li>
+      <li>REPL (Read - Eval -Print Loop)</li>
+      </ul>
+    </section>
+    <section class="slide figura">
+      <h3>
+      Comunidade
+      </h3><div class="imagem"><img alt="comunidade" loading="lazy" src="../imagens/comunidade-2.webp"/></div>
+    </section>
+    <section class="slide figura">
+      <h3>
+      Comunidade feliz
+      </h3><div class="imagem"><img alt="comunidade feliz" loading="lazy" src="../imagens/comunidade-feliz.webp"/></div>
+    </section>
+    <section class="slide">
+      <h4>Roda no windows, no MAC e no Linux</h4>
+      <img alt="windows" loading="lazy" src="../imagens/windows.webp" style="width:250px;height:250px;object-fit:contain"/>
+      <img alt="linux" loading="lazy" src="../imagens/linux.webp" style="width:250px;height:250px;object-fit:contain"/>
+      <img alt="apple" loading="lazy" src="../imagens/apple.webp" style="width:250px;height:250px;object-fit:contain"/>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/linus-torvalds.webp" alt="linus-torvalds" loading="lazy">
+      <h3 class="faixa">
+      Talk is cheap. Show me the code!
+      </h3>
+    </section>
+    <section class="slide">
+      <div style="zoom:0.88">
+      <h4>Sorteio de nomes</h4>
+      <pre><span class="c">#! /usr/bin/env python</span>
+<span class="k">from</span> random <span class="k">import</span> choice
+
+nomes = <span class="s">"</span><span class="s">Cássio Carla Wagner Thiago Pedro Lucas Mário João</span><span class="s">"</span>.split()
+print choice(nomes)</pre>
+      </div>
+    </section>
+    <section class="slide">
+      <div style="zoom:0.85">
+      <h5>Interface Gráfica</h5>
+      <pre><span class="c"># coding:utf-8</span>
+<span class="k">import</span> time
+<span class="k">import</span> tkinter
+<span class="s">'''Código baseado em uma palestra Ministrada por Luciano Ramalho.'''</span>
+app = tkinter.Tk()
+app.title(<span class="s">"</span><span class="s">Meu primeiro relógio</span><span class="s">"</span>)
+hora = tkinter.StringVar()
+hora.set(<span class="s">'</span><span class="s">00:00:00</span><span class="s">'</span>)
+rel = tkinter.Label(app, font=<span class="s">'</span><span class="s">Helvetica 120</span><span class="s">'</span>, textvariable=hora)
+rel.pack()
+
+<span class="k">def</span> tic_tac():
+    <span class="s">'''Atualiza a hora com hora atual do sistema'''</span>
+    hora_atual = time.strftime(<span class="s">'</span><span class="s">%</span><span class="s">H:</span><span class="s">%</span><span class="s">M:</span><span class="s">%</span><span class="s">S</span><span class="s">'</span>)
+    <span class="k">if</span> hora_atual != hora.get():
+        hora.set(hora_atual)
+    rel.after(<span class="n">100</span>, tic_tac)
+
+tic_tac()
+app.mainloop()</pre>
+      </div>
+    </section>
+    <section class="slide">
+      <h4>Aplicativo WEB</h4>
+      <pre><span class="c">#! /usr/bin/env python</span>
+<span class="k">from</span> bottle <span class="k">import</span> route, run, template
+
+@route(<span class="s">'</span><span class="s">/</span><span class="s">'</span>)
+<span class="k">def</span> index():
+    <span class="k">return</span> <span class="s">"</span><span class="s">Hello World Bottle</span><span class="s">"</span>
+
+@route(<span class="s">"</span><span class="s">/hello/&lt;name&gt;</span><span class="s">"</span>)
+<span class="k">def</span> index(name=<span class="s">'</span><span class="s">World</span><span class="s">'</span>):
+    <span class="k">return</span> template(<span class="s">'</span><span class="s">&lt;b&gt;Hello </span><span class="s">{{</span><span class="s">name}}&lt;/b&gt;!</span><span class="s">'</span>, name=name)
+
+run(host=<span class="s">'</span><span class="s">localhost</span><span class="s">'</span>, port=<span class="n">8080</span>)</pre>
+    </section>
+    <section class="slide">
+      <div style="zoom:0.92">
+      <h4>Kivy - Mobilidade em python</h4>
+      <pre><span class="k">from</span> kivy.app <span class="k">import</span> App
+
+<span class="k">from</span> kivy.uix.scatter <span class="k">import</span> Scatter
+<span class="k">from</span> kivy.uix.label <span class="k">import</span> Label
+<span class="k">from</span> kivy.uix.floatlayout <span class="k">import</span> FloatLayout
+
+
+<span class="k">class</span> TutorialApp(App):
+    <span class="k">def</span> build(self):
+        f = FloatLayout()
+        s = Scatter()
+        l = Label(text=<span class="s">"</span><span class="s">Hello!</span><span class="s">"</span>,font_size=<span class="n">150</span>)
+
+        f.add_widget(s)
+        s.add_widget(l)
+
+        <span class="k">return</span> f
+
+<span class="k">if</span> __name__ == <span class="s">'</span><span class="s">__main__</span><span class="s">'</span>:
+     TutorialApp().run()</pre>
+      </div>
+    </section>
+    <section class="slide">
+      <div style="zoom:0.8">
+      <h5>Python 3</h5>
+      <pre><span class="c">#!/usr/bin/env python3</span>
+<span class="k">def</span> Σ(lim_inf, lim_sup, funcao):
+    <span class="s">'''Um somatório é um operador matemático que nos permite
+representar facilmente somas de um grande número de termos,
+até infinitos.
+É representado com a letra grega sigma ( \Sigma ).
+Uma variável i chamada índice do somatório recebe como valor inicial o
+limite inferior(lim_inf).A
+Esta variável percorre os valores inteiros até alcançar o limite
+superior(lim_sup).
+A cada iteração uma função(funcao) é executada sobre o índice do
+somatório.
+A função de entrada (funcao) deve receber um valor de entrada e retornar
+um valor de saída.
+
+Σ(1,5,lambda x:x) = 1 + 2 + 3 + 4 + 5 = 15
+
+&gt;&gt;&gt; Σ(1,5,lambda x:x)
+15
+    '''</span>
+    <span class="k">return</span> sum([funcao(i) <span class="k">for</span> i in range(lim_inf, lim_sup + <span class="n">1</span>)])</pre>
+      </div>
+    </section>
+    <section class="slide">
+      <div style="zoom:0.85">
+      <h5>Brincando com JSON</h5>
+      <h6>De Python para JSON</h6>
+      <pre><span class="k">import</span> json
+
+json_file = json.dumps({<span class="s">'</span><span class="s">palestra</span><span class="s">'</span>: <span class="s">'</span><span class="s">{</span><span class="s">json:the killer}</span><span class="s">'</span>,
+<span class="s">'</span><span class="s">palestrante</span><span class="s">'</span>: <span class="s">'</span><span class="s">cassiobotaro</span><span class="s">'</span>, <span class="s">'</span><span class="s">numero</span><span class="s">'</span>: <span class="n">08</span> })
+
+print json_file</pre>
+      <h6>De JSON para Python</h6>
+      <pre><span class="k">import</span> json
+<span class="k">import</span> urllib
+
+content = urllib.urlopen(<span class="s">'</span><span class="s">http://api.icndb.com/jokes/random</span><span class="s">'</span>).read()
+
+json_file = json.loads(content.decode(<span class="s">'</span><span class="s">utf-8</span><span class="s">'</span>))
+print json_file</pre>
+      </div>
+    </section>
+    <section class="slide" style="background:blue">
+      <p class="centro">
+      <img alt="keep calm" height="584" loading="lazy" src="../imagens/keep-calm.webp" width="500"/>
+      </p>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/talk-about.webp" alt="talk about" loading="lazy">
+      <h3 class="faixa">
+      Dúvidas ?!?!
+      </h3>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/silly.webp" alt="silly" loading="lazy">
+      <h3 class="faixa">
+      Sempre veja o lado pythonico da vida
+      </h3>
+    </section>
+    <section class="slide" style="background:black">
+      <img alt="sentibol" loading="lazy" src="../imagens/sentibol-wallpapper.webp" style="height:500px"/>
+      <h3 class="branco">Em breve...</h3>
+    </section>
+    <section class="slide figura">
+      <h3>
+      Obrigado!!
+      </h3><div class="imagem"><img alt="fred mercury rage meme" loading="lazy" src="../imagens/fred-mercury-rage-meme.webp"/></div>
+    </section>
+    <section class="slide">
+      <h4>Contatos:</h4>
+      <a href="https://twitter.com/cassiobotaro"><img alt="twitter" loading="lazy" src="../imagens/twitter.webp" style="width:200px;height:200px;object-fit:contain"/></a>
+      <a href="https://plus.google.com/115526873231171443807/posts"><img alt="gplus" loading="lazy" src="../imagens/gplus.webp" style="width:200px;height:200px;object-fit:contain"/></a>
+      <a href="https://github.com/cassiobotaro"><img alt="github" loading="lazy" src="../imagens/github.webp" style="width:200px;height:200px;object-fit:contain"/></a>
+      <a href="https://www.facebook.com/cassio.botaro"><img alt="facebook" loading="lazy" src="../imagens/facebook.webp" style="width:200px;height:200px;object-fit:contain"/></a>
+      <a href="https://groups.google.com/forum/#!forum/python-mg"><img alt="pymg" loading="lazy" src="../imagens/pymg.webp" style="width:200px;height:200px;object-fit:contain"/></a>
+    </section>
+  </main>
+  <nav aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>

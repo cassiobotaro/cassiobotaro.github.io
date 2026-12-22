@@ -1,0 +1,109 @@
+/* Estilo comum das palestras de 2012 a 2015.
+   O palco tem tamanho fixo e slides.js o ajusta à janela.
+   Sem JavaScript, os slides aparecem um abaixo do outro. */
+:root { --largura: 1100px; --altura: 700px; --margem: 60px; }
+body.quadrado { --largura: 900px; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #1b1b1b; font: 26px/1.4 system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+
+.slide {
+  position: relative;
+  width: var(--largura);
+  height: var(--altura);
+  margin: 20px auto;
+  padding: 40px var(--margem);
+  overflow: hidden;
+  background: #fff;
+  color: #555;
+}
+
+h1, h2, h3, h4, h5, p, ul { margin: 0; }
+h1, h2, h3, h4, h5 { color: #333; line-height: 1.2; font-weight: 600; }
+h1 { font-size: 56px; letter-spacing: -1px; }
+h2 { font-size: 42px; }
+h3 { font-size: 30px; }
+h4, h5 { font-size: 26px; }
+h2 + h3, h3 + h3, h3 + h4 { font-weight: 400; color: #666; }
+a { color: #06c; }
+p { margin-top: 20px; }
+ul { margin-top: 30px; padding-left: 1em; }
+ul ul { margin-top: .3em; }
+li { margin-bottom: .4em; }
+img { max-width: 100%; }
+.centro { text-align: center; }
+.azul { color: #06c; }
+.vermelho { color: #e00; }
+.preto { color: #000; }
+.branco { color: #fff; text-shadow: 0 0 8px rgb(0 0 0 / .8); }
+
+pre {
+  margin: 24px 0;
+  padding: 12px 20px;
+  overflow: hidden;
+  background: #f0f0f0;
+  color: #333;
+  font: 20px/1.4 ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+pre .k { color: #06c; }
+pre .s { color: #087f4c; }
+pre .c { color: #666; font-style: italic; }
+pre .n { color: #8b1a1a; }
+.menor { font-size: 20px; }
+.menor pre { font-size: 15px; }
+
+table { width: 100%; margin-top: 40px; border-collapse: collapse; font-size: 19px; }
+th { background: #2a6fd0; color: #fff; text-align: left; }
+th, td { padding: .8em .5em; }
+tr:nth-child(odd) td { background: #ececec; }
+
+q { display: block; margin: 90px 100px 0 40px; font-size: 48px; line-height: 1.25; }
+q + q { margin-top: 30px; }
+.autor { margin: 40px 0 0 40px; }
+
+/* Imagem que ocupa o slide inteiro, com o título por cima */
+.fundo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.fundo.inteira { object-fit: contain; }
+.fundo.esquerda { object-position: left; }
+.fundo ~ * { position: relative; }
+.direita { float: right; }
+.faixa { margin: -7px calc(-1 * var(--margem)) 0; padding: 7px var(--margem) 10px; background: rgb(255 255 255 / .8); }
+/* Imagem centralizada no espaço que sobra */
+.figura { display: flex; flex-direction: column; }
+.figura > .imagem { flex: 1; gap: 40px; min-height: 0; display: flex; justify-content: center; align-items: center; margin-top: 20px; }
+.figura > .imagem img { max-height: 100%; object-fit: contain; }
+.fonte { margin-top: 12px; font-size: 14px; color: #767676; }
+
+/* Aberturas de seção */
+.secao { padding: 60px 120px; background: #515151; color: #e6e6e6; display: flex; flex-direction: column; justify-content: center; }
+.secao h2 { font-size: 60px; color: inherit; }
+.secao h3 { margin-top: 20px; color: inherit; font-weight: 400; }
+.secao q { margin-top: 0; margin-left: 0; }
+.secao .autor { margin-left: 0; }
+.secao a { color: #cfe3ff; }
+.capa { background: #fff; color: #666; }
+.capa h2 { font-size: 34px; margin-top: 16px; color: #767676; font-weight: 400; }
+.capa p { margin-top: 40px; }
+.fim { background: #2a6fd0; color: #fff; }
+.fim a { color: #fff; }
+.solo h1 { margin-top: 200px; }
+
+/* Apresentação: um slide por vez */
+.js body { position: fixed; inset: 0; overflow: hidden; }
+.js .palco { position: absolute; left: 50%; top: 50%; width: var(--largura); height: var(--altura); transform-origin: 0 0; }
+.js .slide { position: absolute; inset: 0; margin: 0; visibility: hidden; }
+.js .slide.atual { visibility: visible; }
+
+nav { position: fixed; z-index: 1; left: 0; right: 0; bottom: 0; display: none; justify-content: center; align-items: center; gap: 4px; font-size: 15px; }
+.js nav { display: flex; }
+nav a, nav button { min-width: 40px; padding: 8px 12px; border: 0; background: none; color: #ddd; font: inherit; text-decoration: none; cursor: pointer; }
+nav a:hover, nav button:hover { color: #fff; }
+nav output { min-width: 60px; color: #aaa; text-align: center; }
+
+@media print {
+  @page { size: 1100px 700px; margin: 0; }
+  .js body { position: static; overflow: visible; }
+  .js .palco { position: static; height: auto; transform: none !important; }
+  .js .slide { position: relative; visibility: visible; break-after: page; }
+  .js nav { display: none; }
+}

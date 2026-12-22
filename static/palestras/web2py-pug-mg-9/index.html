@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web2py - 9º Encontro da PUG-MG</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body>
+  <main class="palco">
+    <section class="slide">
+      <img class="fundo esquerda" src="../imagens/veiculos.webp" alt="veiculos" loading="lazy">
+    </section>
+    <section class="slide secao capa">
+      <h1>Web2py</h1>
+      <h2>Do zero ao deploy sem mágicas</h2>
+      <p>Cássio Botaro<br>Web Developer<br>Diários Associados<br>9º Encontro da PUG-MG, 18/04/2015</p>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/magica.webp" alt="magica" loading="lazy">
+      <h2 class="branco">Consideração</h2>
+    </section>
+    <section class="slide secao">
+      <h2>Web2py</h2>
+      <h3>Sobre o framework</h3>
+    </section>
+    <section class="slide">
+      <div style="zoom:0.95">
+      <h2>Detalhes do framework</h2>
+      <ul>
+      <li>Foi lançada em 2007</li>
+      <li>Não possui suporte a python 3</li>
+      <li>Baterias incluídas
+      <ul>
+      <li>sms_utils</li>
+      <li>stripe</li>
+      <li>fpdf</li>
+      </ul>
+      </li>
+      <li>Outras características:
+      <ul>
+      <li>seguro</li>
+      <li>portavel</li>
+      <li>fácil aprendizado</li>
+      </ul>
+      </li>
+      <li>Programadores se preocupam com o mais importante:</li>
+      <li>Algoritmos!</li>
+      </ul>
+      </div>
+    </section>
+    <section class="slide secao">
+      <h2>Hello World</h2>
+      <h3>Uma aplicação mínima</h3>
+    </section>
+    <section class="slide">
+      <h2>Controller</h2>
+      <h3>controllers/</h3>
+      <h4>|---- default.py</h4>
+      <pre>cd applications
+mkdir hello
+cd hello
+mkdir models
+mkdir views
+mkdir controllers</pre>
+      <pre><span class="k">def</span> index():
+    <span class="k">return</span> <span class="s">'</span><span class="s">Hello World</span><span class="s">'</span></pre>
+      <p>http://127.0.0.1:8000/hello</p>
+    </section>
+    <section class="slide secao">
+      <h2>Blog</h2>
+      <h3>Nosso segundo hello world</h3>
+    </section>
+    <section class="slide menor">
+      <h2>Model</h2>
+      <h3>models/</h3>
+      <h4>|---- db.py</h4>
+      <pre>db.define_table(
+    <span class="s">'</span><span class="s">categoria</span><span class="s">'</span>,
+    Field(<span class="s">'</span><span class="s">nome</span><span class="s">'</span>)
+)
+db.define_table(
+   <span class="s">'</span><span class="s">post</span><span class="s">'</span>,
+   Field(<span class="s">'</span><span class="s">titulo</span><span class="s">'</span>, notnull=<span class="k">True</span>),
+   Field(<span class="s">'</span><span class="s">slug</span><span class="s">'</span>),
+   Field(<span class="s">'</span><span class="s">conteudo</span><span class="s">'</span>, <span class="s">'</span><span class="s">text</span><span class="s">'</span>),
+   Field(<span class="s">'</span><span class="s">publicado</span><span class="s">'</span>, <span class="s">'</span><span class="s">boolean</span><span class="s">'</span>),
+   Field(<span class="s">'</span><span class="s">tags</span><span class="s">'</span>, <span class="s">'</span><span class="s">list:string</span><span class="s">'</span>),
+   Field(<span class="s">'</span><span class="s">categoria</span><span class="s">'</span>, <span class="s">'</span><span class="s">list:reference categoria</span><span class="s">'</span>),
+   auth.signature
+)
+db.post.slug.compute = <span class="k">lambda</span> registro:IS_SLUG()(registro.titulo)[<span class="n">0</span>]
+db.post.categoria.requires = IS_IN_DB(db, <span class="s">'</span><span class="s">categoria.id</span><span class="s">'</span>, <span class="s">'</span><span class="s">%(nome)s</span><span class="s">'</span>, multiple=<span class="k">True</span>)</pre>
+    </section>
+    <section class="slide">
+      <h2>Controller</h2>
+      <h3>controllers/</h3>
+      <h4>|---- default.py</h4>
+      <pre><span class="k">def</span> index():
+    posts = db(db.post).select()
+    <span class="k">return</span> {<span class="s">'</span><span class="s">posts</span><span class="s">'</span>:posts}</pre>
+      <p>http://127.0.0.1:8000/blog</p> ou
+      <p>http://127.0.0.1:8000/blog/default/index.json</p> ou
+      <p>http://127.0.0.1:8000/blog/default/index.xml</p>
+    </section>
+    <section class="slide menor">
+      <div style="zoom:0.97">
+      <h2>View</h2>
+      <h3>views/</h3>
+      <h3>|----views/</h3>
+      <h4>     |----default.html</h4>
+      <pre>{{extend 'layout.html'}}
+&lt;table class=<span class="s">"table"</span>&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Titulo&lt;/th&gt;
+        &lt;th&gt;Conteudo&lt;/th&gt;
+        &lt;th&gt;Status&lt;/th&gt;
+        &lt;th&gt;Tag&lt;/th&gt;
+        &lt;th&gt;Categoria&lt;/th&gt;
+    &lt;/tr&gt;
+    {{for post in posts:}}
+        &lt;tr&gt;
+            &lt;td&gt;&lt;a href=<span class="s">"{{=URL('post', 'show', args=post.slug)}}"</span>&gt;{{=post.titulo}}&lt;/a&gt;&lt;/td&gt;
+            &lt;td&gt;{{=post.conteudo}}&lt;/td&gt;
+            &lt;td&gt;{{=post.publicado}}&lt;/td&gt;
+            &lt;td&gt;{{=post.tags}}&lt;/td&gt;
+            &lt;td&gt;{{=post.categoria}}&lt;/td&gt;
+        &lt;/tr&gt;
+    {{pass}}
+&lt;/table&gt;</pre>
+      </div>
+    </section>
+    <section class="slide secao">
+      <h2>Exibindo um post</h2>
+      <h3>Capturando uma noticia por slug</h3>
+    </section>
+    <section class="slide">
+      <h2>Controller</h2>
+      <h3>controllers/</h3>
+      <h4>|---- post.py</h4>
+      <pre><span class="k">def</span> show():
+    post_slug = request.args(<span class="n">0</span>, otherwise=URL(<span class="s">'</span><span class="s">default</span><span class="s">'</span>, <span class="s">'</span><span class="s">index</span><span class="s">'</span>))
+    <span class="c"># atalho para db(db.post.slug == post_slug).select().first()</span>
+    post = db.post(slug=post_slug, publicado=<span class="k">True</span>)
+    <span class="k">if</span> not post:
+        <span class="k">raise</span> HTTP(<span class="n">404</span>)
+    <span class="k">return</span> {<span class="s">'</span><span class="s">post</span><span class="s">'</span>:post}</pre>
+      <p>http://127.0.0.1:8000/post/show/&lt;slug&gt;</p>
+    </section>
+    <section class="slide">
+      <h2>Controller</h2>
+      <h3>controllers/</h3>
+      <h4>|---- post.py</h4>
+      <pre>@auth.requires_login()
+<span class="k">def</span> add():
+    form = SQLFORM(db.post)
+    <span class="k">if</span> form.process().accepted:
+        response.flash = T(<span class="s">"</span><span class="s">Inserido com sucesso!</span><span class="s">"</span>)
+    <span class="k">elif</span> form.errors:
+        response.flash = T(<span class="s">"</span><span class="s">Seu formulário possui erros.</span><span class="s">"</span>)
+    <span class="k">return</span> {<span class="s">'</span><span class="s">form</span><span class="s">'</span>: form}</pre>
+      <p>http://127.0.0.1:8000/post/add</p>
+    </section>
+    <section class="slide">
+      <h2>Controller</h2>
+      <h3>controllers/</h3>
+      <h4>|---- post.py</h4>
+      <pre><span class="k">def</span> crud():
+    form = SQLFORM.grid(db.post)
+    <span class="k">return</span> {<span class="s">'</span><span class="s">form</span><span class="s">'</span>: form}</pre>
+      <p>http://127.0.0.1:8000/post/crud</p>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/toolbox.webp" alt="toolbox" loading="lazy">
+      <h2>Ferramentas</h2>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/rocket.webp" alt="rocket" loading="lazy">
+      <h2>Deploy</h2>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/slice.webp" alt="Slice" loading="lazy">
+      <a href="http://www.web2pyslices.com/home">
+      <h2 class="direita">Dúvidas?!?!</h2>
+      </a>
+    </section>
+    <section class="slide secao fim">
+      <h2>&lt;Obrigado!&gt;</h2>
+      <p>Vamos trocar um dedo de prosa!</p>
+      <p>g+: <a href="https://plus.google.com/u/0/+CassioBotaro">plus.google.com/u/0/+CassioBotaro</a><br>
+      twitter: <a href="https://twitter.com/cassiobotaro">@cassiobotaro</a><br>
+      www: <a href="http://cassiobotaro.github.io">cassiobotaro.github.io</a><br>
+      github: <a href="http://github.com/cassiobotaro">github.com/cassiobotaro</a></p>
+    </section>
+  </main>
+  <nav aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>
