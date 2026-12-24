@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estrutura de dados em Go</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body>
+  <main class="palco">
+    <section class="slide">
+      <div class="colunas meio">
+        <div><h1>1 dia de Imersão em Go ❤</h1><p>Vamos conhecer e explorar esta poderosa linguagem de programação Web</p></div>
+        <div class="imagem"><img src="../imagens/imersao-go-gophers.webp" alt="Gophers formandos com o logo Go is love" width="917" height="878" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="slide">
+      <div class="colunas meio">
+        <div><h2>Quem sou eu?</h2><p><strong>Cássio Botaro (@cassiobotaro)</strong></p><ul>
+        <li>Amo Engenharia de Software ❤;</li>
+        <li>São mais de 10 anos trabalhando com projetos de software;</li>
+        <li>Membro orgulhoso da das comunidades <strong>Python MG</strong> e <strong>Go BH</strong>;</li>
+      </ul></div>
+        <div class="imagem"><img src="../imagens/cassio-imersao-go.webp" alt="Foto de Cássio Botaro" width="415" height="600" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="slide">
+      <div class="colunas meio">
+        <div><h1>Estrutura de dados em Go</h1></div>
+        <div class="imagem"><img src="../imagens/gopher-dados.webp" alt="Gopher ao lado de uma pilha de dados" width="600" height="664" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="slide">
+      <div class="colunas meio">
+        <div><h2>O que vamos ver?</h2><ul>
+        <li>Arrays</li>
+        <li>Slices</li>
+        <li>Maps</li>
+        <li>Structs</li>
+        <li>container</li>
+        <li>Set (?!)</li>
+      </ul></div>
+        <div class="imagem"><img src="../imagens/gopher-baloes.webp" alt="Gopher segurando balões com as letras G e O" width="311" height="536" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="slide figura centro">
+      <h1>Arrays</h1>
+      <div class="imagem"><img src="../imagens/gophers-em-duvida.webp" alt="Dois gophers de costas, coçando a cabeça" width="872" height="514" loading="lazy"></div>
+    </section>
+    <section class="slide figura centro">
+      <h2>[ tamanho ] tipo</h2>
+      <div class="imagem"><img src="../imagens/go-array.webp" alt="Array com quatro gophers, nas posições 0 a 3" width="1000" height="390" loading="lazy"></div>
+    </section>
+    <section class="slide figura centro">
+      <h1>Slices</h1>
+      <div class="imagem"><img src="../imagens/gophers-em-duvida.webp" alt="Dois gophers de costas, coçando a cabeça" width="872" height="514" loading="lazy"></div>
+    </section>
+    <section class="slide figura centro">
+      <h2>[ ] tipo</h2>
+      <div class="imagem"><img src="../imagens/go-slice.webp" alt="Slice com quatro gophers, nas posições 0 a 3; slice[:] pega todos e slice[:2] pega os dois primeiros" width="1000" height="571" loading="lazy"></div>
+    </section>
+    <section class="slide figura centro">
+      <h1>Maps</h1>
+      <div class="imagem"><img src="../imagens/gophers-em-duvida.webp" alt="Dois gophers de costas, coçando a cabeça" width="872" height="514" loading="lazy"></div>
+    </section>
+    <section class="slide figura centro">
+      <h2>map [ tipo da chave ] tipo do valor</h2>
+      <div class="imagem"><img src="../imagens/go-map.webp" alt="Map em que cada chave aponta para um gopher: Gopher Pesquisador, Gopher Dormindo, Gopher Assustado e Gopher na Chuva" width="1000" height="518" loading="lazy"></div>
+    </section>
+    <section class="slide figura centro">
+      <h1>Structs</h1>
+      <div class="imagem"><img src="../imagens/gophers-em-duvida.webp" alt="Dois gophers de costas, coçando a cabeça" width="872" height="514" loading="lazy"></div>
+    </section>
+    <section class="slide">
+      <div class="colunas meio">
+        <div><pre style="font-size:26px"><span class="k">type</span> Tipo <span class="k">struct</span> {
+    nomedocampo tipodocampo
+    nomedocampo tipodocampo
+    nomedocampo tipodocampo
+    …
+}</pre></div>
+        <div class="imagem"><img src="../imagens/gopher-struct.webp" alt="Gopher pintor dentro de uma estrutura geométrica" width="625" height="672" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="slide figura centro">
+      <h1>container</h1>
+      <div class="imagem"><img src="../imagens/gophers-em-duvida.webp" alt="Dois gophers de costas, coçando a cabeça" width="872" height="514" loading="lazy"></div>
+    </section>
+    <section class="slide figura centro">
+      <h2>container.List</h2>
+      <div class="imagem"><img src="../imagens/go-container-list.webp" alt="Lista duplamente encadeada com quatro gophers" width="1000" height="237" loading="lazy"></div>
+    </section>
+    <section class="slide figura centro">
+      <h1>Sets</h1>
+      <div class="imagem"><img src="../imagens/gophers-em-duvida.webp" alt="Dois gophers de costas, coçando a cabeça" width="872" height="514" loading="lazy"></div>
+    </section>
+    <section class="slide figura centro">
+      <h2>Set</h2>
+      <div class="imagem"><img src="../imagens/go-set.webp" alt="Conjunto com quatro gophers diferentes, sem ordem" width="553" height="728" loading="lazy"></div>
+    </section>
+    <section class="slide figura centro">
+      <h1>Desafios</h1>
+      <div class="imagem"><img src="../imagens/gophers-em-duvida.webp" alt="Dois gophers de costas, coçando a cabeça" width="872" height="514" loading="lazy"></div>
+    </section>
+    <section class="slide figura centro">
+      <h2>…</h2>
+      <div class="imagem"><img src="../imagens/gopher-medalha.webp" alt="Gopher feliz com uma medalha" width="573" height="767" loading="lazy"></div>
+    </section>
+    <section class="slide">
+      <div class="colunas meio">
+        <div><h2>Muito obrigado, Gophers!</h2><p>Me acompanhe nas redes</p><ul class="menor"><li><a href="https://github.com/cassiobotaro">https://github.com/cassiobotaro</a></li><li><a href="https://www.linkedin.com/in/cassiobotaro/">https://www.linkedin.com/in/cassiobotaro/</a></li><li><a href="https://www.instagram.com/cassiobotaro">https://www.instagram.com/cassiobotaro</a></li><li><a href="https://www.youtube.com/cassiobotaro">https://www.youtube.com/cassiobotaro</a></li></ul></div>
+        <div class="imagem"><img src="../imagens/go-is-love.webp" alt="Gopher com o logo Go is love" width="614" height="700" loading="lazy"></div>
+      </div>
+    </section>
+  </main>
+  <nav lang="pt-br" aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>

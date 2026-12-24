@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Refatorando um teste técnico: Lições de Python Avançado</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <style>:root { --margem: 40px; }</style>
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body>
+  <main class="palco">
+    <section class="slide secao capa">
+      <p class="rotulo">CAPITAL GAINS · CLI · PYTHON</p>
+      <h1>Refatorando um teste técnico: Lições de Python Avançado</h1>
+      <h2>Uma CLI para cálculo de imposto sobre ganhos de capital em operações de renda variável</h2>
+    </section>
+    <section class="slide">
+      <div class="colunas meio">
+        <div><p class="rotulo">QUEM SOU EU</p><h1>Cássio Botaro</h1><p>Engenheiro de Software · Época Cosméticos</p></div>
+        <div class="imagem"><img src="../imagens/cassio-pixel.webp" alt="Retrato de Cássio Botaro em pixel art" width="256" height="256" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="slide secao capa">
+      <p class="rotulo">CÓDIGO FONTE</p>
+      <h1>O código está disponível</h1>
+      <p><a href="https://github.com/cassiobotaro/capital-gains">github.com/cassiobotaro/capital-gains</a></p>
+    </section>
+    <section class="slide">
+      <p class="rotulo">CONTEXTO</p>
+      <h2>O Problema</h2>
+      <div class="colunas" style="grid-template-columns:590px 1fr">
+        <div><p class="rotulo">ENTRADA</p><pre style="font-size:14px">// stdin — lotes de operações em JSON
+[
+  { <span class="s">"</span><span class="s">operation</span><span class="s">"</span>: <span class="s">"</span><span class="s">buy</span><span class="s">"</span>,  <span class="s">"</span><span class="s">unit-cost</span><span class="s">"</span>: <span class="n">10.00</span>, <span class="s">"</span><span class="s">quantity</span><span class="s">"</span>: <span class="n">10000</span> },
+  { <span class="s">"</span><span class="s">operation</span><span class="s">"</span>: <span class="s">"</span><span class="s">sell</span><span class="s">"</span>, <span class="s">"</span><span class="s">unit-cost</span><span class="s">"</span>: <span class="n">20.00</span>, <span class="s">"</span><span class="s">quantity</span><span class="s">"</span>:  <span class="n">5000</span> },
+  { <span class="s">"</span><span class="s">operation</span><span class="s">"</span>: <span class="s">"</span><span class="s">sell</span><span class="s">"</span>, <span class="s">"</span><span class="s">unit-cost</span><span class="s">"</span>:  <span class="n">5.00</span>, <span class="s">"</span><span class="s">quantity</span><span class="s">"</span>:  <span class="n">5000</span> }
+]</pre></div>
+        <div><p class="rotulo">SAÍDA</p><pre style="font-size:14px">// stdout — imposto por operação
+[
+  { <span class="s">"</span><span class="s">tax</span><span class="s">"</span>: <span class="n">0.00</span> },     // compra → isento
+  { <span class="s">"</span><span class="s">tax</span><span class="s">"</span>: <span class="n">10000.00</span> }, // lucro tributável
+  { <span class="s">"</span><span class="s">tax</span><span class="s">"</span>: <span class="n">0.00</span> }      // prejuízo
+]</pre></div>
+      </div>
+      <ul>
+        <li><strong>20%</strong> sobre o lucro acima do preço médio ponderado</li>
+        <li><strong>Isenção</strong> operações ≤ R$ 20.000,00</li>
+        <li><strong>Prejuízos</strong> deduzidos de lucros futuros</li>
+      </ul>
+    </section>
+    <section class="slide">
+      <p class="rotulo">VISÃO GERAL</p>
+      <h2>A Solução</h2>
+      <div class="colunas">
+        <div><ul class="menor"><li><strong>Uma CLI que lê lotes de operações via stdin</strong><br>Cada linha da entrada é um array JSON de operações independentes, processadas sequencialmente</li><li><strong>Estado acumulado por lote</strong><br>Preço médio ponderado e prejuízo acumulado são mantidos entre operações do mesmo lote</li><li><strong>Resultado auditável por operação</strong><br>Cada operação retorna seu imposto e o novo estado, o que permite conferir cada passo</li><li><strong>Objetos imutáveis do início ao fim</strong><br>Nenhuma variável é mutada. Cada passo cria um novo estado a partir do anterior</li></ul></div>
+        <div><div class="cartao"><p class="rotulo">Fórmula central</p><pre style="font-size:16px">preço_médio_ponderado_novo = (
+  (quantidade × preço_médio_ponderado) +
+  (quantidade_nova × preço_novo)
+) / (quantidade + quantidade_nova)</pre></div><div class="cartao"><p class="rotulo">Regra de imposto</p><pre style="font-size:16px">lucro_líquido = max(0, lucro − prejuízo)
+imposto = 20% × lucro_líquido
+          se volume &gt; R$ 20.000</pre></div></div>
+      </div>
+    </section>
+    <section class="slide">
+      <p class="rotulo">DA ENTRADA À SAÍDA</p>
+      <h2>Execução passo a passo</h2>
+      <p class="menor" style="margin:4px 0 12px">O <code>new_state</code> de um <code>OperationResult</code> é o <code>state</code> da operação seguinte.</p>
+      <div class="passo">
+        <p class="menor"><strong>01</strong><br>compra</p>
+        <div><pre><strong>InvestmentState</strong>
+quantity=0
+weighted_average_price=Money("0.00")
+accumulated_loss=Money("0.00")</pre><pre><strong>Operation</strong>
+kind="buy"
+unit_cost=Money("10.00")
+quantity=10000</pre></div>
+        <p class="menor centro">→ <code>handle_buy</code> →</p>
+        <pre><strong>OperationResult</strong>
+new_state=InvestmentState(
+    quantity=10000
+    weighted_average_price=Money("10.00")
+    accumulated_loss=Money("0.00")
+)
+tax=Money("0.00")</pre>
+      </div>
+      <p class="legenda azul" style="margin:8px 0">↓ <code>new_state</code></p>
+      <div class="passo">
+        <p class="menor"><strong>02</strong><br>venda</p>
+        <div><pre class="novo"><strong>InvestmentState</strong>
+quantity=10000
+weighted_average_price=Money("10.00")
+accumulated_loss=Money("0.00")</pre><pre><strong>Operation</strong>
+kind="sell"
+unit_cost=Money("20.00")
+quantity=5000</pre></div>
+        <p class="menor centro">→ <code>handle_sell</code> →</p>
+        <pre><strong>OperationResult</strong>
+new_state=InvestmentState(
+    quantity=5000
+    weighted_average_price=Money("10.00")
+    accumulated_loss=Money("0.00")
+)
+tax=Money("10000.00")</pre>
+      </div>
+    </section>
+    <section class="slide">
+      <p class="rotulo">DA ENTRADA À SAÍDA</p>
+      <h2>Execução passo a passo: prejuízo</h2>
+      <p class="menor" style="margin:4px 0 12px">A terceira operação vende abaixo da média: o lucro negativo vira <code>accumulated_loss</code> e o imposto é zero.</p>
+      <div class="passo">
+        <p class="menor"><strong>02</strong><br>venda</p>
+        <div><pre><strong>InvestmentState</strong>
+quantity=10000
+weighted_average_price=Money("10.00")
+accumulated_loss=Money("0.00")</pre><pre><strong>Operation</strong>
+kind="sell"
+unit_cost=Money("20.00")
+quantity=5000</pre></div>
+        <p class="menor centro">→ <code>handle_sell</code> →</p>
+        <pre><strong>OperationResult</strong>
+new_state=InvestmentState(
+    quantity=5000
+    weighted_average_price=Money("10.00")
+    accumulated_loss=Money("0.00")
+)
+tax=Money("10000.00")</pre>
+      </div>
+      <p class="legenda azul" style="margin:8px 0">↓ <code>new_state</code></p>
+      <div class="passo">
+        <p class="menor"><strong>03</strong><br>venda</p>
+        <div><pre class="novo"><strong>InvestmentState</strong>
+quantity=5000
+weighted_average_price=Money("10.00")
+accumulated_loss=Money("0.00")</pre><pre><strong>Operation</strong>
+kind="sell"
+unit_cost=Money("5.00")
+quantity=5000</pre></div>
+        <p class="menor centro">→ <code>handle_sell</code> →</p>
+        <pre><strong>OperationResult</strong>
+new_state=InvestmentState(
+    quantity=0
+    weighted_average_price=Money("10.00")
+    accumulated_loss=Money("25000.00")
+)
+tax=Money("0.00")</pre>
+      </div>
+    </section>
+    <section class="slide">
+      <p class="rotulo">ARQUITETURA</p>
+      <h2>Três módulos, uma narrativa</h2>
+      <div class="colunas meio" style="margin-top:100px;grid-template-columns:1fr auto 1fr auto 1fr">
+        <div class="cartao"><h3><code class="azul">cli</code></h3><p>Leitura de stdin<br>Parse JSON<br>Escrita em stdout</p></div>
+        <span>→</span>
+        <div class="cartao"><h3><code class="azul">money</code></h3><p>Objeto de valor imutável<br>Aritmética monetária<br>Precisão decimal garantida</p></div>
+        <span>→</span>
+        <div class="cartao"><h3><code class="azul">tax</code></h3><p>Estado do investimento<br>Regras de negócio<br>Resultado auditável</p></div>
+      </div>
+    </section>
+    <section class="slide">
+      <p class="rotulo">MÓDULO 1 · CLI.PY / __MAIN__.PY</p>
+      <h2>CLI — entrada e saída</h2>
+      <div class="colunas">
+        <div><p class="rotulo">__MAIN__.PY — PONTO DE ENTRADA</p><pre style="font-size:14px"><span class="k">from</span> .cli <span class="k">import</span> main
+
+main()
+
+<span class="c"># main() → run(sys.stdin, sys.stdout)</span>
+<span class="c"># sys.stdin  → Iterable[str]</span>
+<span class="c"># sys.stdout → Writer[str]</span></pre><div class="cartao"><p class="rotulo">O contrato</p><p><code>reader_stream</code> — qualquer <code>Iterable[str]</code><br><code>writer_stream</code> — qualquer <code>Writer[str]</code></p><p class="menor">stdin/stdout em produção · qualquer objeto com <code>write()</code></p></div></div>
+        <div><p class="rotulo">CLI.PY — RUN E MAIN</p><pre style="font-size:14px"><span class="k">def</span> run(
+    reader_stream: Iterable[str],
+    writer_stream: Writer[str],
+) -&gt; <span class="k">None</span>:
+    <span class="k">for</span> line in lines_until_blank(reader_stream):
+        dump_json(
+            process_operations_batch(
+                parse_json_line(line)
+            ),
+            writer_stream,
+        )
+
+
+<span class="k">def</span> main() -&gt; <span class="k">None</span>:
+    run(sys.stdin, sys.stdout)</pre><p class="menor">↓ expandido nos próximos slides<br><code>lines_until_blank()</code> · <code>parse_json_line()</code> · <code>dump_json()</code></p></div>
+      </div>
+    </section>
+    <section class="slide">
+      <p class="rotulo">MÓDULO 1 · CLI.PY</p>
+      <h2>CLI — as funções internas</h2>
+      <div class="colunas codigo">
+        <div><pre style="font-size:14px"><span class="k">def</span> lines_until_blank(reader: Iterable[str]) -&gt; Iterator[str]: <b class="ref">1</b>
+    <span class="k">return</span> takewhile(str.strip, reader) <b class="ref">2</b>
+
+
+<span class="k">def</span> parse_json_line(line: str) -&gt; list[Operation]:
+    raw_ops: list[RawOperation] = json.loads(line, parse_float=Decimal) <b class="ref">5</b>
+    <span class="k">return</span> [
+        Operation(
+            kind=raw[<span class="s">"</span><span class="s">operation</span><span class="s">"</span>],
+            unit_cost=Money(Decimal(raw[<span class="s">"</span><span class="s">unit-cost</span><span class="s">"</span>])),
+            quantity=raw[<span class="s">"</span><span class="s">quantity</span><span class="s">"</span>],
+        )
+        <span class="k">for</span> raw in raw_ops
+    ]
+
+
+<span class="k">def</span> dump_json(taxes: Iterable[OperationResult], output: Writer[str]) -&gt; <span class="k">None</span>: <b class="ref">4</b>
+    formatted = [{<span class="s">"</span><span class="s">tax</span><span class="s">"</span>: float(r.tax.amount)} <span class="k">for</span> r in taxes]
+    json.dump(formatted, output) <b class="ref">3</b>
+    output.write(<span class="s">"</span><span class="s">\n</span><span class="s">"</span>)</pre></div>
+        <div><ol class="notas">
+          <li><b class="ref">1</b> <strong>Iterable[str] como parâmetro</strong><br>mais simples que IO, aceita stdin, lista ou qualquer iterável</li>
+          <li><b class="ref">2</b> <strong>takewhile para na primeira linha vazia</strong><br>que o enunciado define como fim da entrada; o EOF continua encerrando quando ela não existe</li>
+          <li><b class="ref">3</b> <strong>json.dump vs json.dumps</strong><br>dump escreve direto no stream, sem montar a string em memória</li>
+          <li><b class="ref">4</b> <strong><code>Writer[str]</code> em vez de <code>IO[str]</code></strong><br>IO[str] expõe toda a interface de arquivo; dump_json só usa <code>write()</code>; o protocolo mais enxuto pede só esse método</li>
+          <li><b class="ref">5</b> <strong>parse_float=Decimal</strong><br>o número nunca passa por float; <code>Decimal(...)</code> cobre unit-cost inteiro</li>
+        </ol></div>
+      </div>
+    </section>
+    <section class="slide">
+      <p class="rotulo">MÓDULO 1 · CLI.PY</p>
+      <h2>CLI — TypedDict e deque</h2>
+      <div class="colunas">
+        <div><p class="rotulo">TYPEDDICT COM NOTAÇÃO DE FUNÇÃO</p><pre style="font-size:14px"><span class="c"># chave com hífen — notação de classe</span>
+<span class="c"># causaria SyntaxError</span>
+RawOperation = TypedDict(
+    <span class="s">"</span><span class="s">RawOperation</span><span class="s">"</span>,
+    {
+        <span class="s">"</span><span class="s">operation</span><span class="s">"</span>: OperationKind,
+        <span class="s">"</span><span class="s">unit-cost</span><span class="s">"</span>: Decimal | int,
+        <span class="s">"</span><span class="s">quantity</span><span class="s">"</span>: int,
+    },
+    closed=<span class="k">True</span>,
+)</pre><div class="cartao"><p class="rotulo">Por que notação de função?</p><p>A chave <code>unit-cost</code> tem hífen, por isso não pode virar atributo na sintaxe de classe.</p><p><code>closed=True</code> (PEP 728, Python 3.15): nenhuma outra chave existe no contrato.</p></div></div>
+        <div><p class="rotulo">ALTERNATIVA CONSIDERADA: DEQUE E MAXLEN=0</p><pre style="font-size:14px">deque(
+    map(
+        partial(dump_json, output=writer_stream),
+        map(
+            process_operations_batch,
+            map(
+                parse_json_line,
+                lines_until_blank(reader_stream)
+            )
+        ),
+    ),
+    maxlen=<span class="n">0</span>,  <span class="c"># consome sem criar lista</span>
+)</pre><div class="cartao"><p class="rotulo">Por que o for ficou?</p><p>Igualmente lazy (<code>takewhile</code> também é um iterador) e lê de cima para baixo, sem <code>deque</code> nem <code>partial</code>.</p></div></div>
+      </div>
+    </section>
+    <section class="slide">
+      <p class="rotulo">MÓDULO 2 · MONEY.PY</p>
+      <h2>Money — estrutura</h2>
+      <div class="colunas codigo">
+        <div><pre style="font-size:17px">@dataclass(frozen=<span class="k">True</span>) <b class="ref">1</b> <b class="ref">2</b>
+@total_ordering
+<span class="k">class</span> Money:
+    amount: Decimal <b class="ref">3</b>
+    currency: str = DEFAULT_CURRENCY
+
+    <span class="k">def</span> __post_init__(self) -&gt; <span class="k">None</span>: <b class="ref">4</b>
+        object.__setattr__(
+            self, <span class="s">"</span><span class="s">amount</span><span class="s">"</span>,
+            self.amount.quantize(TWOPLACES))
+
+    @classmethod
+    <span class="k">def</span> zero(cls, currency=DEFAULT_CURRENCY) -&gt; Money: <b class="ref">5</b>
+        <span class="k">return</span> cls(Decimal(<span class="s">"</span><span class="s">0.00</span><span class="s">"</span>), currency)</pre></div>
+        <div><ol class="notas">
+          <li><b class="ref">1</b> <strong>@dataclass gera __init__, __eq__, __repr__</strong><br>igualdade por valor e representação legível sem boilerplate</li>
+          <li><b class="ref">2</b> <strong>frozen=True: objeto imutável</strong><br>atribuir um campo depois da criação levanta FrozenInstanceError</li>
+          <li><b class="ref">3</b> <strong>amount: Decimal, não float</strong><br>evita erros de ponto flutuante como <code>0.1 + 0.2 == 0.30000000000000004</code></li>
+          <li><b class="ref">4</b> <strong>__post_init__ + object.__setattr__</strong><br>único lugar para arredondar para 2 casas; roda após o __init__ gerado e contorna o bloqueio do frozen</li>
+          <li><b class="ref">5</b> <strong>Money.zero(): construtor alternativo</strong><br>elimina a repetição de <code>Money(Decimal("0.00"))</code></li>
+        </ol></div>
+      </div>
+    </section>
+    <section class="slide">
+      <p class="rotulo">MÓDULO 2 · MONEY.PY</p>
+      <h2>Money — operações</h2>
+      <div class="colunas codigo">
+        <div><pre style="font-size:16px"><span class="k">def</span> __add__(self, other: Money) -&gt; Money: <b class="ref">1</b>
+    <span class="k">if</span> not isinstance(other, Money):
+        <span class="k">return</span> NotImplemented
+    self._assert_same_currency_as(other)
+    <span class="k">return</span> Money(self.amount + other.amount, self.currency)
+
+<span class="c"># __sub__ segue o padrão; __neg__ inverte o sinal</span>
+<span class="k">def</span> __mul__(self, scalar: Scalar) -&gt; Money: <b class="ref">2</b>
+    <span class="k">if</span> not isinstance(scalar, Scalar):
+        <span class="k">return</span> NotImplemented
+    <span class="k">return</span> Money(self.amount * scalar, self.currency)
+
+__rmul__ = __mul__ <b class="ref">3</b>  <span class="c"># __truediv__ segue o padrão</span>
+
+<span class="k">def</span> __lt__(self, other: object) -&gt; bool: <b class="ref">4</b>
+    <span class="k">if</span> not isinstance(other, Money):
+        <span class="k">return</span> NotImplemented
+    self._assert_same_currency_as(other)
+    <span class="k">return</span> self.amount &lt; other.amount</pre></div>
+        <div><ol class="notas">
+          <li><b class="ref">1</b> <strong>__add__ e __sub__: Money op Money</strong><br>retornam um novo objeto; operações entre moedas diferentes levantam <code>TypeError</code>, como o datetime ao comparar naive com aware; == continua retornando False</li>
+          <li><b class="ref">2</b> <strong>__mul__: Money × Scalar</strong><br>R$ 10 × 5 faz sentido; R$ 10 × R$ 10 não existe. <code>Scalar = int | Decimal</code>: <code>Money * 0.5</code> levanta TypeError em vez de passar por float. Scalar é uma union simples, usada tanto na anotação quanto no isinstance</li>
+          <li><b class="ref">3</b> <strong>__rmul__ = __mul__: comutatividade</strong><br>Python tenta <code>5 * money</code> via <code>int.__mul__</code> primeiro; ao falhar chama <code>money.__rmul__</code>, que reaproveita __mul__</li>
+          <li><b class="ref">4</b> <strong>__lt__ + @total_ordering</strong><br>implementar só <code>__lt__</code> basta, porque o decorator deriva os demais; tipos estranhos retornam <code>NotImplemented</code></li>
+        </ol></div>
+      </div>
+    </section>
+    <section class="slide">
+      <p class="rotulo">MÓDULO 3 · TAX.PY</p>
+      <h2>Tax — estrutura</h2>
+      <div class="colunas codigo">
+        <div><pre style="font-size:16px">@dataclass(frozen=<span class="k">True</span>)
+<span class="k">class</span> InvestmentState: <b class="ref">1</b>
+    quantity: int = <span class="n">0</span>
+    weighted_average_price: Money = field(
+        default_factory=Money.zero)
+    accumulated_loss: Money = field(
+        default_factory=Money.zero)
+
+@dataclass(frozen=<span class="k">True</span>)
+<span class="k">class</span> OperationResult: <b class="ref">2</b>
+    new_state: InvestmentState
+    tax: Money
+
+<span class="k">def</span> process_operation(
+    state: InvestmentState, operation: Operation
+) -&gt; OperationResult:
+    <span class="k">match</span> operation.kind: <b class="ref">3</b>
+        <span class="k">case</span> <span class="s">"</span><span class="s">buy</span><span class="s">"</span>:  <span class="k">return</span> handle_buy(state, operation)
+        <span class="k">case</span> <span class="s">"</span><span class="s">sell</span><span class="s">"</span>: <span class="k">return</span> handle_sell(state, operation)
+        <span class="k">case</span> <span class="k">_</span> <span class="k">as</span> unreachable: assert_never(unreachable)</pre></div>
+        <div><ol class="notas">
+          <li><b class="ref">1</b> <strong>InvestmentState: acumuladores com default_factory</strong><br><code>weighted_average_price</code> e <code>accumulated_loss</code> usam <code>Money.zero</code> como factory; começam em zero e acumulam ao longo das operações</li>
+          <li><b class="ref">2</b> <strong>OperationResult: estado e imposto juntos</strong><br>toda operação retorna o novo estado e o imposto (que pode ser zero), então dá para auditar cada passo</li>
+          <li><b class="ref">3</b> <strong>Pattern matching com literais</strong><br>match também desestrutura objetos e aceita guards; aqui ele só compara strings, como um <code>if/elif</code>; <code>assert_never</code> garante exaustividade em análise estática</li>
+        </ol></div>
+      </div>
+    </section>
+    <section class="slide">
+      <p class="rotulo">MÓDULO 3 · TAX.PY</p>
+      <h2>Tax — handle_buy</h2>
+      <div class="colunas codigo">
+        <div><pre style="font-size:16px"><span class="k">def</span> handle_buy(
+    state: InvestmentState,
+    operation: Operation,
+) -&gt; OperationResult:
+    total_quantity = state.quantity + operation.quantity
+    <span class="k">if</span> total_quantity == <span class="n">0</span>:
+        <span class="k">return</span> OperationResult(new_state=state, tax=Money.zero())
+
+    <span class="k">return</span> OperationResult(
+        new_state=InvestmentState( <b class="ref">4</b>
+            quantity=total_quantity,
+            weighted_average_price=(
+                (state.weighted_average_price * state.quantity)
+                + (operation.unit_cost * operation.quantity)
+            ) / total_quantity, <b class="ref">2</b>
+            accumulated_loss=state.accumulated_loss, <b class="ref">3</b>
+        ),
+        tax=Money.zero(), <b class="ref">1</b>
+    )</pre></div>
+        <div><ol class="notas">
+          <li><b class="ref">1</b> <strong>Compra nunca gera imposto</strong><br><code>tax=Money.zero()</code> sempre, porque o imposto só incide em vendas com lucro</li>
+          <li><b class="ref">2</b> <strong>A aritmética é toda em Money</strong><br>multiplicar quantidade (int) por preço (Money) retorna Money, sem escalares soltos na fórmula</li>
+          <li><b class="ref">3</b> <strong>accumulated_loss é preservado</strong><br>compras não afetam o prejuízo acumulado, que passa intacto para o novo estado</li>
+          <li><b class="ref">4</b> <strong>Estado imutável</strong><br><code>InvestmentState</code> é frozen; handle_buy constrói e retorna um novo estado sem mutar o original</li>
+        </ol></div>
+      </div>
+    </section>
+    <section class="slide">
+      <p class="rotulo">MÓDULO 3 · TAX.PY</p>
+      <h2>Tax — handle_sell</h2>
+      <div class="colunas codigo">
+        <div><pre style="font-size:16px"><span class="k">def</span> calculate_tax(taxable, total) -&gt; Money: <b class="ref">2</b>
+    <span class="k">if</span> taxable &gt; Money.zero() and total &gt; EXEMPTION_LIMIT:
+        <span class="k">return</span> taxable * TAX_RATE
+    <span class="k">return</span> Money.zero()
+
+<span class="k">def</span> handle_sell(state, op) -&gt; OperationResult:
+    diff = op.unit_cost - state.weighted_average_price
+    gross_profit = diff * op.quantity
+    total = op.unit_cost * op.quantity
+
+    net_profit = gross_profit - state.accumulated_loss
+    taxable = max(Money.zero(), net_profit)
+    new_loss = max(Money.zero(), -net_profit) <b class="ref">1</b>
+
+    <span class="k">return</span> OperationResult(
+        new_state=InvestmentState(..., <b class="ref">3</b>
+            accumulated_loss=new_loss),
+        tax=calculate_tax(taxable, total),
+    )</pre></div>
+        <div><ol class="notas">
+          <li><b class="ref">1</b> <strong>Lucro líquido calculado uma vez</strong><br>lucro tributável e prejuízo a compensar são o mesmo valor com sinais opostos: <code>max(0, net)</code> e <code>max(0, -net)</code>, graças ao <code>__neg__</code></li>
+          <li><b class="ref">2</b> <strong>calculate_tax no nível do módulo</strong><br>as antigas funções internas não capturavam nada do escopo de handle_sell; como função de módulo, calculate_tax ganhou testes próprios</li>
+          <li><b class="ref">3</b> <strong>weighted_average_price não muda na venda</strong><br>o preço médio ponderado só é recalculado em compras; vender não altera a base de custo</li>
+        </ol></div>
+      </div>
+    </section>
+    <section class="slide">
+      <p class="rotulo">RETROSPECTIVA</p>
+      <h2>Decisões técnicas</h2>
+      <div class="menor"><div class="colunas">
+        <div><ul class="notas" style="font-size:20px">
+          <li><b class="ref">01</b> <strong>Objeto Money como ponto de partida</strong><br>Padrão que eu já conhecia; garantiu precisão decimal desde o início, sem float</li>
+          <li><b class="ref">02</b> <strong>Imutabilidade em todos os objetos</strong><br>frozen dataclasses eliminam bugs de estado compartilhado e tornam o fluxo previsível</li>
+          <li><b class="ref">03</b> <strong>Resultado auditável por operação</strong><br>Retornar OperationResult com new_state permite inspecionar cada passo do cálculo</li>
+          <li><b class="ref">07</b> <strong>Linha vazia encerra a entrada</strong><br>O contrato do enunciado</li>
+        </ul></div>
+        <div><ul class="notas" style="font-size:20px">
+          <li><b class="ref">04</b> <strong>Iterable como contrato de entrada</strong><br>Mais simples que IO; nos testes, uma lista de strings substitui o arquivo</li>
+          <li><b class="ref">05</b> <strong>max(Money.zero(), ±net_profit)</strong><br>Um único lucro líquido substitui três condicionais</li>
+          <li><b class="ref">06</b> <strong>Conteinerização + prek</strong><br>Ambiente e estilo de código fazem parte do entregável; o projeto roda igual em qualquer máquina</li>
+          <li><b class="ref">08</b> <strong>Lucro isento consome prejuízo</strong><br>Ambiguidade do enunciado, decisão registrada no NOTES</li>
+        </ul></div>
+      </div></div>
+    </section>
+    <section class="slide secao">
+      <h2><code>$_</code> Demo</h2>
+      <h3><code>uv run capital-gains &lt; entrada.txt</code></h3>
+    </section>
+    <section class="slide secao fim">
+      <h2>Dúvidas?</h2>
+      <h3>capital-gains · Python · objeto dinheiro</h3>
+    </section>
+  </main>
+  <nav lang="pt-br" aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>

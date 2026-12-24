@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Não é apenas futebol</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body>
+  <main class="palco">
+    <section class="slide secao">
+      <h1 style="color:inherit">Não é apenas futebol</h1>
+    </section>
+    <section class="slide secao">
+      <h3>Olá!</h3>
+      <h2>Me chamo Cássio Botaro</h2>
+      <p>Estou aqui para falar sobre futebol.<br>Trabalho como desenvolvedor na <a href="https://nuveo.com.br/">Nuveo</a>.<br>Você me encontra como @cassiobotaro</p>
+    </section>
+    <section class="slide">
+      <h2>Aviso legal</h2>
+      <ul>
+        <li>Não sou um cientista de dados</li>
+        <li>Não é propaganda sobre a plataforma</li>
+        <li>Propósito aqui é mostrar o case de forma didática</li>
+      </ul>
+      <p style="margin-top:60px">Todas as opiniões contidas aqui representam opinião do autor.</p>
+    </section>
+    <section class="slide">
+      <h2>Nossa agenda</h2>
+      <ul>
+        <li>Contexto</li>
+        <li>Machine Learning 101</li>
+        <li>Análise de sentimentos</li>
+      </ul>
+    </section>
+    <section class="slide">
+      <h2>Nossa agenda</h2>
+      <ul>
+        <li>Sumarização</li>
+        <li>Planos futuros</li>
+        <li>Conclusão</li>
+      </ul>
+    </section>
+    <section class="slide secao">
+      <h2>Contexto</h2>
+      <h3>O que foi o sentibol?</h3>
+    </section>
+    <section class="slide">
+      <img class="fundo alto" src="../imagens/futebol-paixao.webp" alt="Menino com uma camisa da Argentina feita de sacola plástica" width="1047" height="1280" loading="lazy">
+      <h2 class="faixa baixo">Futebol não é apenas um jogo. É uma paixão.</h2>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/futebol-torcida.webp" alt="Torcedora apreensiva com as mãos no rosto" width="956" height="500" loading="lazy">
+      <h2 class="faixa baixo">Torcer é ficar apreensivo...</h2>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/futebol-vitoria.webp" alt="Torcedores brasileiros comemorando" width="1000" height="563" loading="lazy">
+      <h2 class="faixa baixo">...e vibrar com a vitória!</h2>
+    </section>
+    <section class="slide">
+      <q>Quando se trata de futebol...a coisa mais importante sobre futebol...é que não é apenas futebol.</q>
+      <p class="autor">Terry - escritor inglês</p>
+    </section>
+    <section class="slide">
+      <div class="colunas meio">
+        <div><h2>Sentibol</h2><p>Uma plataforma para jornalistas, bloggers, entusiastas e afins com análises de dados referentes a plataforma twitter.</p></div>
+        <div class="imagem"><img src="../imagens/sentibol.webp" alt="Logo do Sentibol: uma bola com um rosto metade triste, metade feliz" width="600" height="540" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="slide secao">
+      <h2>Sentibol</h2>
+      <h3>Vídeo: <a href="https://vimeo.com/88373037">https://vimeo.com/88373037</a></h3>
+    </section>
+    <section class="slide secao">
+      <h2>Machine Learning 101</h2>
+      <h3>Conceitos necessários para o entendimento do resto da palestra.</h3>
+    </section>
+    <section class="slide">
+      <h2>Palavrinhas importantes</h2>
+      <dl class="definicoes">
+        <div><dt>Labels</dt><dd>Informações de um dado, normalmente algo que você deseja saber.<br>Ex: spam ou não, sentimento positivo, negativo ou netro.</dd></div>
+        <div><dt>Features</dt><dd>Uma propriedade individual mensurável de um fenômeno observado.<br>Ex: peso, textura</dd></div>
+        <div><dt>Dataset</dt><dd>Conjunto de dados observados a fim de se extrair algum tipo de informação.</dd></div>
+        <div><dt>Classificação</dt><dd>Problema clássico do aprendizado de máquinas em que se busca a identificação de um subconjunto em um conjunto.<br>Ex: conjunto de maças e laranjas em um conjunto de frutas.</dd></div>
+        <div><dt>Acurácia</dt><dd>Medida de resultado de uma predição. Avaliação de uma classificação em termos práticos.</dd></div>
+        <div><dt>Predição</dt><dd>Prever um resultado com base em um conjunto de dados de testes.</dd></div>
+      </dl>
+    </section>
+    <section class="slide">
+      <h2>Palavrinhas importantes</h2>
+      <dl class="definicoes">
+        <div><dt>Classificador</dt><dd>Responsável por realizar a classificação segundo os critérios definidos em labels</dd></div>
+        <div><dt>Classificador por votação</dt><dd>Classificação utilizando múltiplos classificadores, tipicamente por votação de peso igualitário, mas podem apresentar pesos diferentes.</dd></div>
+        <div><dt>TF-IDF</dt><dd>É uma medida estatística que tem o intuito de indicar a importância de uma palavra de um documento em relação a uma coleção de documentos.</dd></div>
+        <div><dt>N-gram</dt><dd>Sequência de n items de um texto ou fala.</dd></div>
+        <div><dt>Stopwords</dt><dd>Palavras que podem ser irrelevantes.</dd></div>
+      </dl>
+    </section>
+    <section class="slide secao">
+      <h2>Análise de sentimentos</h2>
+      <h3>Determinar se um tweet é negativo, neutro ou positivo.</h3>
+    </section>
+    <section class="slide">
+      <h2>Tweets</h2>
+      <div style="margin-top:80px;font-size:40px"><p>o cruzeiro jogou muito bem</p><p>o cruzeiro nao jogou bem</p><p>cruzeiro jogou contra o sport</p></div>
+    </section>
+    <section class="slide">
+      <h2>Remoção de stopwords</h2>
+      <div style="margin-top:80px;font-size:40px"><p><s>o</s> cruzeiro jogou <s>muito</s> bem</p><p><s>o</s> cruzeiro nao jogou bem</p><p>cruzeiro jogou contra <s>o</s> sport</p></div>
+    </section>
+    <section class="slide">
+      <h2>Vetorização</h2>
+      <table>
+        <tr><th></th><th>bem</th><th>contra</th><th>cruzeiro</th><th>jogou</th><th>nao</th><th>sport</th></tr>
+        <tr><td>cruzeiro jogou bem</td><td>0.673</td><td>0</td><td>0.523</td><td>0.523</td><td>0</td><td>0</td></tr>
+        <tr><td>cruzeiro não jogou bem</td><td>0.504</td><td>0</td><td>0.391</td><td>0.391</td><td>0.663</td><td>0</td></tr>
+        <tr><td>Cruzeiro jogou contra Sport</td><td>0</td><td>0.609</td><td>0.360</td><td>0.360</td><td>0</td><td>0.609</td></tr>
+      </table>
+    </section>
+    <section class="slide">
+      <h2>Treino</h2>
+      <table>
+        <tr><th>bem</th><th>contra</th><th>cruzeiro</th><th>jogou</th><th>nao</th><th>sport</th><th>Label</th></tr>
+        <tr><td>0.673</td><td>0</td><td>0.523</td><td>0.523</td><td>0</td><td>0</td><td>1</td></tr>
+        <tr><td>0.504</td><td>0</td><td>0.391</td><td>0.391</td><td>0.663</td><td>0</td><td>-1</td></tr>
+        <tr><td>0</td><td>0.609</td><td>0.360</td><td>0.360</td><td>0</td><td>0.609</td><td>0</td></tr>
+      </table>
+    </section>
+    <section class="slide secao">
+      <h2>Exemplo SVM</h2>
+      <h3><a href="https://github.com/cassiobotaro/sentibol">exemplo_svm.py</a></h3>
+    </section>
+    <section class="slide secao">
+      <h2>Exemplo Naive Bayes</h2>
+      <h3><a href="https://github.com/cassiobotaro/sentibol">exemplo_naive.py</a></h3>
+    </section>
+    <section class="slide secao">
+      <h2>Exemplo Sentiment Classification</h2>
+      <h3><a href="https://github.com/cassiobotaro/sentibol">exemplo_sentiment.py</a></h3>
+    </section>
+    <section class="slide">
+      <img class="fundo" src="../imagens/futebol-votacao.webp" alt="Jogador em campo, com as mãos na cintura" width="1280" height="853" loading="lazy">
+      <h2 class="faixa baixo">Classificação por votação</h2>
+    </section>
+    <section class="slide figura centro">
+      <div class="imagem"><img src="../imagens/classificacao-por-votacao.webp" alt="Três classificadores com votos diferentes: SVM feliz, Naive Bayes triste e Sentiment neutro" width="1000" height="450" loading="lazy"></div>
+      <p class="legenda">classificaco_votacao.py</p>
+    </section>
+    <section class="slide secao">
+      <h2>Sumarização</h2>
+      <h3>Determinar um elemento relevante em um conjunto</h3>
+    </section>
+    <section class="slide secao">
+      <h2>Exemplo Sumarização</h2>
+      <h3><a href="https://github.com/cassiobotaro/sentibol">exemplo_sumarizacao.py</a></h3>
+    </section>
+    <section class="slide secao">
+      <h2>Planos Futuros</h2>
+      <h3>O que vem por ai?</h3>
+    </section>
+    <section class="slide">
+      <h2>Planejamentos</h2>
+      <ul>
+        <li>Associação entre notícias e análise</li>
+        <li>Resolver o problema de uma base tendenciosa</li>
+        <li>Resolver o problema de desambiguação de nomes</li>
+        <li>Questionar os dados e descobrir mais informações</li>
+      </ul>
+    </section>
+    <section class="slide secao">
+      <h2>Conclusão</h2>
+      <h3>O que podemos concluir de tudo isso?</h3>
+    </section>
+    <section class="slide">
+      <q>Estamos em um mar de informação e afogados na ignorância.</q>
+      <p class="autor">Carlos Filho</p>
+    </section>
+    <section class="slide secao fim">
+      <h2>Obrigado!</h2>
+      <h3>Perguntas?</h3>
+      <p>@cassiobotaro</p>
+    </section>
+  </main>
+  <nav lang="pt-br" aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>
