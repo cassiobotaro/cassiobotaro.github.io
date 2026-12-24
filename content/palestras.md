@@ -8,10 +8,7 @@ slug = "palestras"
 
 - [Django além do MTV: quando (não) complicar a arquitetura](/palestras/django-alem-do-mtv/): aniversário do GruPy-SP e Django Day SP, novembro de 2026.
 - [Refatorando um teste técnico: lições de Python avançado](/palestras/refatorando-um-teste-tecnico/): Python Sul, Londrina, junho de 2026; DevConverge, São Paulo, setembro de 2026; 42 São Paulo, outubro de 2026.
-
-## 2025
-
-- [Modelo C4](/palestras/modelo-c4/) (slides de junho de 2026): Pylestras de Abril, Pyladies e Grupy-SP, abril de 2025.
+- [Modelo C4](/palestras/modelo-c4/): evento fechado, junho de 2026; Pylestras de Abril, Pyladies e Grupy-SP, abril de 2025.
 
 ## 2023
 
