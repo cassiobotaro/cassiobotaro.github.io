@@ -7,9 +7,12 @@ slug = "palestras"
 ## 2026
 
 - [Django além do MTV: quando (não) complicar a arquitetura](/palestras/django-alem-do-mtv/): aniversário do GruPy-SP e Django Day SP, novembro de 2026.
+- [Refatorando um teste técnico: lições de Python avançado](/palestras/refatorando-um-teste-tecnico/): Python Sul, Londrina, junho de 2026; DevConverge, São Paulo, setembro de 2026; 42 São Paulo, outubro de 2026.
+- [Modelo C4](/palestras/modelo-c4/): evento fechado, junho de 2026; Pylestras de Abril, Pyladies e Grupy-SP, abril de 2025.
 
 ## 2023
 
+- [Estrutura de dados em Go](/palestras/estruturas-de-dados-em-go/): 1 dia de imersão em Go, GO Belo Horizonte, maio de 2023.
 - [Como contribuir com projetos Open Source: um guia prático](/palestras/contribuindo-com-open-source-2023/)
 
 ## 2022
@@ -31,12 +34,14 @@ slug = "palestras"
 
 ## 2018
 
+- [Introdução ao Python](/palestras/introducao-ao-python-2018/): IF Sul de Minas, campus Machado, maio de 2018.
 - [Postgres + REST = pREST](/palestras/intro-prest/) (em inglês, com Igor Leroy): 10º Go talks, GO Belo Horizonte, maio de 2018.
 - [Python Moderno: recursos que farão você mudar hoje](/palestras/python-moderno/)
 - [Padrões de projeto: uma releitura com olhos de gopher](/palestras/padroes-de-projeto/): 8º Go talks, GO Belo Horizonte, março de 2018.
 
 ## 2017
 
+- [Não é apenas futebol](/palestras/nao-e-apenas-futebol/): Meetup Python MG e Encontro Ruby MG, maio de 2017; Python Sul, Florianópolis, 2018.
 - [from python import gopher](/palestras/from-python-import-gopher/) (em inglês): Meetup Python MG e Encontro Ruby MG, março de 2017.
 
 ## 2016

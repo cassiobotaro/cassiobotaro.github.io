@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelo C4</title>
+  <link rel="stylesheet" href="../comum/slides.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="../comum/slides.js"></script>
+</head>
+<body>
+  <main class="palco">
+    <section class="slide secao capa">
+      <p class="menor" style="margin:0">25/06/2026</p>
+      <h1>Modelo C4</h1>
+      <p>Cássio Botaro<br>Engenheiro de Software</p>
+    </section>
+    <section class="slide">
+      <div class="colunas meio">
+        <div><h2>Agenda</h2><p>Sobre mim</p><ol style="margin:0"><li>Experimento</li><li>O modelo</li><li>Contexto</li><li>Contêineres</li><li>Componentes e Código</li><li>Dinâmico</li><li>Implantação</li></ol><p style="margin:0">Conclusão</p></div>
+        <div class="imagem"><img src="../imagens/mapa.webp" alt="Mapa com um marcador de localização" width="463" height="500" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="slide">
+      <div class="colunas meio">
+        <div><h2>Sobre mim</h2><p>Engenheiro de Software.</p><p>Às vezes me colocam no YouTube e na maior parte do tempo escrevo coisas no Github.</p></div>
+        <div class="imagem"><img src="../imagens/cassio-modelo-c4.webp" alt="Foto de Cássio Botaro" width="510" height="600" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="slide">
+      <div class="colunas meio">
+        <div><h2><a href="https://abre.ai/modelo-c4">abre.ai/modelo-c4</a></h2></div>
+        <div class="imagem"><img src="../imagens/apresentacao.webp" alt="Desenho de uma tela de apresentação" width="400" height="382" loading="lazy"></div>
+      </div>
+    </section>
+    <section class="slide secao">
+      <h2>Experimento</h2>
+      <h3>Seção 1</h3>
+    </section>
+    <section class="slide">
+      <h2>Experimento</h2>
+      <p>Foi pedido a algumas pessoas desenvolvedoras que desenhassem um <strong>sistema de gerenciamento de conteúdo (cms)</strong> com os seguintes requisitos:</p>
+      <ul>
+        <li>Será um sistema onde o conteúdo produzido será armazenado em um banco de dados;</li>
+        <li>Além de um portal para consumo do conteúdo, deverá existir uma área administrativa para cadastro do conteúdo;</li>
+        <li>Todas as imagens recebidas devem ser processadas em plano de fundo gerando <em>thumbnail</em> e versões otimizadas;</li>
+        <li>As imagens serão armazenadas em um repositório de arquivos;</li>
+        <li>Deve existir uma versão móvel do sistema;</li>
+        <li>Não existem restrições de tecnologia.</li>
+      </ul>
+    </section>
+    <section class="slide">
+      <img class="fundo inteira" src="../imagens/experimento-desenhos.webp" alt="Quatro desenhos de arquitetura do mesmo sistema, cada um com uma notação diferente" width="1400" height="1050" loading="lazy">
+    </section>
+    <section class="slide secao">
+      <q style="margin-right:0;font-size:36px">Peça a um desenvolvedor de software para <strong>comunicar a arquitetura</strong> de um software usando diagramas e você provavelmente obterá uma confusão de caixas e linhas ...notação <strong>inconsistente</strong> (codificação por cores, formas, estilos de linha etc), nomenclatura <strong>ambígua</strong>, relações <strong>não rotuladas</strong>, terminologia <strong>genérica</strong>, opções de tecnologia <strong>ausentes</strong>, <strong>abstrações</strong> mistas etc.</q>
+      <p class="autor">Simon Brown</p>
+    </section>
+    <section class="slide secao">
+      <h2>O modelo</h2>
+      <h3>Seção 2</h3>
+    </section>
+    <section class="slide secao">
+      <q style="margin-right:0;font-size:36px">Um <strong>modelo</strong> é uma <strong>representação simplificada</strong> de uma coisa ou fenômeno que intencionalmente enfatiza certos aspectos e ignora outros. <strong>Abstração</strong> com um uso específico em mente.</q>
+      <p class="autor">Rebecca Wirfs-Brock</p>
+    </section>
+    <section class="slide">
+      <h2>O modelo</h2>
+      <p style="margin-top:100px;font-size:32px">O <strong>C4</strong> é um <strong>modelo</strong> para <strong>descrever</strong> e <strong>comunicar</strong> a arquitetura de um software. Possui conjuntos de <strong>abstrações hierárquicas</strong> (sistemas de software, contêineres, componentes e código) e <strong>diagramas hierárquicos</strong> (contexto, contêineres, componentes e código) <strong>independentes</strong> de notação e ferramenta.</p>
+    </section>
+    <section class="slide figura">
+      <h2>O modelo</h2>
+      <div class="imagem"><img src="../imagens/c4-zoom.webp" alt="Os quatro níveis do C4, cada um ampliando uma parte do anterior: contexto, contêineres, componentes e código" width="1400" height="578" loading="lazy"></div>
+      <p class="menor">Um <strong>sistema de software</strong> é composto por um ou mais <strong>contêineres</strong>, cada um dos quais contém um ou mais <strong>componentes</strong>, que por sua vez são implementados por um ou mais elementos de <strong>código</strong>. E as <strong>pessoas</strong> utilizam os sistemas de software que construímos.</p>
+    </section>
+    <section class="slide secao">
+      <h2>Contexto</h2>
+      <h3>Seção 3</h3>
+    </section>
+    <section class="slide figura">
+      <h2>Contexto</h2>
+      <div class="imagem"><img src="../imagens/c4-contexto.webp" alt="Diagrama de contexto: editor e leitor usam o CMS, que envia e-mails pelo Gmail" width="1400" height="745" loading="lazy"></div>
+      <p class="menor">O diagrama tem a <strong>intenção</strong> de demonstrar para pessoas técnicas ou não técnicas a interação de um <strong>sistema de software</strong> com <strong>pessoas</strong> e/ou outros <strong>sistemas de software</strong>.</p>
+    </section>
+    <section class="slide secao">
+      <h2>Contêineres</h2>
+      <h3>Seção 4</h3>
+    </section>
+    <section class="slide figura">
+      <h2>Contêineres</h2>
+      <div class="imagem"><img src="../imagens/c4-conteineres.webp" alt="Diagrama de contêineres do CMS: portal de notícias, aplicativo móvel, banco de dados, fila de processamento, processador de imagem e armazenamento de imagens" width="1400" height="801" loading="lazy"></div>
+      <p class="menor">O diagrama tem a <strong>intenção</strong> de ampliar para pessoas técnicas a visualização do sistema de software mostrando os <strong>contêineres</strong>, ou seja, as aplicações e os armazenamentos de dados e seus <strong>relacionamentos</strong>.</p>
+    </section>
+    <section class="slide secao">
+      <h2>Componentes e Código</h2>
+      <h3>Seção 5</h3>
+    </section>
+    <section class="slide figura">
+      <h2>Componentes e código</h2>
+      <div class="imagem"><img src="../imagens/c4-componentes.webp" alt="Diagrama de componentes do portal de notícias" width="1400" height="802" loading="lazy"></div>
+      <p class="menor">O diagrama tem a <strong>intenção</strong> de demonstrar para pessoas técnicas como um <strong>contêiner</strong> é constituído por uma série de “<strong>componentes</strong>”, o que são cada um desses, as suas <strong>responsabilidades</strong> e os pormenores de tecnologia/implementação.</p>
+    </section>
+    <section class="slide figura">
+      <h2>Componentes e código</h2>
+      <div class="imagem"><img src="../imagens/c4-codigo.webp" alt="Diagrama de classes: Noticia pertence a Autor, possui StatusPublicacao e tem várias ImagemNoticia" width="1239" height="1031" loading="lazy"></div>
+      <p class="menor">O diagrama tem a <strong>intenção</strong> de demonstrar elementos do <strong>código</strong> como funções, interfaces classes, tabelas do banco de dados etc. Normalmente são <strong>geradas</strong> sob demanda.</p>
+    </section>
+    <section class="slide secao">
+      <h2>Dinâmico</h2>
+      <h3>Seção 6</h3>
+    </section>
+    <section class="slide figura">
+      <h2>Dinâmico</h2>
+      <div class="imagem"><img src="../imagens/c4-dinamico.webp" alt="Diagrama dinâmico: a publicação de uma notícia, do componente até o e-mail recebido pelo leitor" width="1400" height="526" loading="lazy"></div>
+      <p class="menor">Mostra como os elementos em um modelo estático <strong>colaboram</strong> em tempo de execução para implementar uma história de usuário, caso de uso, recurso etc.</p>
+    </section>
+    <section class="slide secao">
+      <h2>Implantação</h2>
+      <h3>Seção 7</h3>
+    </section>
+    <section class="slide figura">
+      <h2>Implantação</h2>
+      <div class="imagem"><img src="../imagens/c4-implantacao.webp" alt="Diagrama de implantação: os contêineres do CMS distribuídos na infraestrutura" width="1400" height="800" loading="lazy"></div>
+      <p class="menor">Permite ilustrar como os <strong>sistemas de software</strong> e / ou <strong>contêineres</strong> no modelo estático são mapeados para a <strong>infraestrutura</strong>.</p>
+    </section>
+    <section class="slide secao">
+      <h2>Conclusão</h2>
+    </section>
+    <section class="slide secao">
+      <q style="margin-right:0;font-size:36px"><strong>Abstrações</strong> primeiro, notações depois. Certifique-se que seu time tenha uma <strong>linguagem ubíqua</strong> para descrever a arquitetura do software.</q>
+      <p class="autor">Simon Brown</p>
+    </section>
+    <section class="slide secao fim">
+      <h2>Obrigado!</h2>
+      <h3>Me contate, sou @cassiobotaro</h3>
+    </section>
+  </main>
+  <nav lang="pt-br" aria-label="Slides">
+    <button class="anterior" aria-label="Slide anterior">←</button>
+    <output></output>
+    <button class="proximo" aria-label="Próximo slide">→</button>
+    <a href="../">Palestras</a>
+  </nav>
+</body>
+</html>
